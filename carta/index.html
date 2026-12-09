@@ -4,232 +4,113 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#050505">
-<title>Coloquial · Carta</title>
-<meta name="description" content="Carta de Coloquial – Café de experiencia, Mariquita, Tolima.">
+<title>Coloquial · Menú</title>
+<meta name="description" content="Menú de Coloquial – Café de experiencia, Mariquita, Tolima.">
 <link rel="icon" href="../img/logo.png">
-<link rel="preload" as="image" href="../img/carta/portada.jpg">
+<link rel="preload" as="image" href="../img/carta/01-portada.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: la carta impresa de Coloquial, idéntica en espíritu, para leer con el pulgar.
-   IDEA: el tríptico en una sola columna: paneles negros y crema que se alternan, títulos en píldora con letra de pincel.
-   PICTURE: la portada original (hojas doradas y taza) arriba; el cheesecake en los postres.
-   COLOUR and TYPE: negro #050505, crema #fdfbd4, dorado #ffc939; Kaushan Script para títulos, Montserrat para el texto.
-   LAYOUT: portada, barra fija de secciones, secciones apiladas, pie con hojas doradas y enlaces. */
-:root{color-scheme:dark;--blk:#050505;--cream:#fdfbd4;--gold:#ffc939;--gold2:#e0a81e;--ink:#111}
+/* VOICE: la carta impresa de Coloquial tal cual, desplegada para el celular.
+   IDEA: el tríptico abierto en una sola tira vertical, panel tras panel.
+   PICTURE: los seis paneles originales del archivo, a todo el ancho.
+   COLOUR and TYPE: negro #050505 y dorado #ffc939 como la carta; Montserrat para la navegación.
+   LAYOUT: barra fija (volver, secciones), paneles apilados, visor para ampliar, pie con enlaces. */
+:root{color-scheme:dark;--blk:#050505;--gold:#ffc939}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth;scroll-padding-top:112px}
-body{margin:0;background:#1a1a17;color:#fff;font:15px/1.4 Montserrat,Arial,sans-serif}
+html{scroll-behavior:smooth;scroll-padding-top:104px}
+body{margin:0;background:#1a1a17;color:#fff;font:14px/1.4 Montserrat,Arial,sans-serif}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
-a{color:inherit}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.app{max-width:560px;margin:0 auto;background:var(--blk);box-shadow:0 0 50px #000}
-.cover{position:relative;background:var(--blk)}
-.cover img{display:block;width:100%;height:auto;animation:fade 1.2s ease both}
-.contact{display:flex;flex-direction:column;align-items:center;gap:8px;padding:6px 20px 26px;color:var(--gold);font-weight:700;font-size:18px}
-.contact a{display:inline-flex;align-items:center;gap:8px;text-decoration:none}
-.contact svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-@keyframes fade{from{opacity:0;transform:scale(1.02)}}
+.app{max-width:620px;margin:0 auto;background:var(--blk);box-shadow:0 0 50px #000}
 .bar{position:sticky;top:0;z-index:10;background:#050505f2;backdrop-filter:blur(8px);border-bottom:1px solid #ffc93955;padding:calc(8px + env(safe-area-inset-top)) 0 10px}
-.brow{display:flex;align-items:center;justify-content:space-between;padding:0 14px 8px}
-.brow b{font-family:"Kaushan Script",cursive;font-weight:400;color:var(--gold);font-size:24px;line-height:1}
-.brow a{font-size:12px;font-weight:700;text-decoration:none;color:var(--blk);background:var(--gold);border-radius:999px;padding:7px 13px}
-.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 14px;scroll-snap-type:x proximity}
+.brow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 12px 8px}
+.back{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 13px 0 9px;border-radius:999px;border:1px solid #ffc93988;color:var(--gold);font-weight:700;font-size:12.5px;text-decoration:none}
+.back svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.hint{font-size:11.5px;color:#ffffffa6;display:inline-flex;align-items:center;gap:6px}
+.hint svg{width:16px;height:16px;fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 12px;scroll-snap-type:x proximity}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;height:34px;padding:0 14px;border-radius:999px;border:1px solid #ffffff3a;font-size:12.5px;font-weight:700;white-space:nowrap;scroll-snap-align:center;transition:background .25s,color .25s,border-color .25s}
 .chip.on{background:var(--gold);color:var(--blk);border-color:var(--gold)}
-.sec{padding:30px 20px 26px;position:relative}
-.sec.dark{background:var(--blk);color:#fff}
-.sec.cream{background:var(--cream);color:var(--ink)}
-.ttl{display:flex;justify-content:center;margin:0 0 20px}
-.ttl h2{font-family:"Kaushan Script",cursive;font-weight:400;font-size:29px;line-height:1;margin:0;padding:8px 34px 10px;border-radius:999px;transform:scale(.9);opacity:0;transition:transform .6s cubic-bezier(.3,1.5,.5,1),opacity .5s}
-.dark .ttl h2{background:#fff;color:var(--blk)}
-.cream .ttl h2{background:var(--blk);color:#fff}
-.sec.in .ttl h2{transform:none;opacity:1}
-.sub{font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase;margin:-8px 0 14px;text-align:center;opacity:.75}
-.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:10px 0;border-bottom:1px solid currentColor;border-color:#ffffff1c;opacity:0;transform:translateY(12px);transition:opacity .5s,transform .5s}
-.cream .it{border-color:#0000001a}
-.sec.in .it{opacity:1;transform:none}
-.it b{font-size:15.5px;font-weight:800;line-height:1.25}
-.it p{grid-column:1;margin:0;font-size:13px;line-height:1.4;opacity:.8}
-.it .pr{grid-row:1 / span 2;grid-column:2;align-self:center;font-weight:800;font-size:15.5px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.dark .it .pr{color:var(--gold)}
-.it .pr2{display:flex;gap:12px;text-align:center}
-.it .pr2 small{display:block;font-size:10.5px;font-weight:700;opacity:.65;letter-spacing:.05em}
-.prot{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 4px}
-.prot span{display:flex;justify-content:space-between;align-items:center;gap:6px;background:#ffffff10;border-radius:10px;padding:9px 10px;font-weight:700;font-size:13px;line-height:1.2}
-.cream .prot span{background:#0000000b}
-.prot span i{font-style:normal;font-weight:800}
-.dark .prot span i{color:var(--gold)}
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
-.duo div{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:9px 0;border-bottom:1px solid #ffffff1c;font-size:14px;font-weight:700;opacity:0;transition:opacity .5s}
-.cream .duo div{border-color:#0000001a}
-.sec.in .duo div{opacity:1}
-.duo div span:last-child{font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
-.dark .duo div span:last-child{color:var(--gold)}
-.photo{margin:18px -20px -26px;display:block}
-.photo img{display:block;width:100%;height:auto}
-.note{margin:16px 0 0;font-size:12.5px;text-align:center;opacity:.75}
-.end{background:var(--blk);text-align:center}
-.end img{display:block;width:100%;height:auto;margin-top:-1px}
-.links{display:grid;gap:10px;padding:6px 20px 22px}
-.links a{display:flex;align-items:center;justify-content:center;height:50px;border-radius:14px;background:var(--gold);color:var(--blk);font-weight:800;text-decoration:none}
-.links a.ghost{background:none;color:var(--gold);border:1px solid #ffc93988}
-.fine{font-size:11.5px;color:#ffffff99;padding:0 20px calc(26px + env(safe-area-inset-bottom));margin:0}
+.pn{display:block;width:100%;position:relative;opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.pn.in{opacity:1;transform:none}
+.pn img{display:block;width:100%;height:auto;background:#111}
+.zoom{position:absolute;right:10px;bottom:10px;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;background:#050505cc;color:var(--gold);font-size:11.5px;font-weight:700;border:1px solid #ffc93977;backdrop-filter:blur(4px)}
+.zoom svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.end{padding:22px 16px calc(28px + env(safe-area-inset-bottom));display:grid;gap:10px;text-align:center}
+.end a{display:flex;align-items:center;justify-content:center;height:50px;border-radius:14px;background:var(--gold);color:var(--blk);font-weight:800;text-decoration:none}
+.end a.ghost{background:none;color:var(--gold);border:1px solid #ffc93988}
+.end p{font-size:11.5px;color:#ffffff99;margin:6px 0 0}
+.viewer{position:fixed;inset:0;z-index:30;background:#000;display:none;overflow:auto;overscroll-behavior:contain}
+.viewer.open{display:block;animation:fade .25s}
+@keyframes fade{from{opacity:0}}
+.viewer img{display:block;width:220%;max-width:none;height:auto}
+.viewer.fit img{width:100%}
+.vctl{position:fixed;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:31;display:none;gap:8px}
+.viewer.open+.vctl{display:flex}
+.vctl button{width:46px;height:46px;border-radius:50%;background:#050505e6;color:var(--gold);border:1px solid #ffc93988;font-size:22px;font-weight:700;display:grid;place-items:center}
+.vtip{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:31;display:none;background:#050505e6;color:#fff;font-size:12px;padding:8px 14px;border-radius:999px;border:1px solid #ffc93955;white-space:nowrap;pointer-events:none}
+.viewer.open~.vtip{display:block;animation:tip 3.5s forwards}
+@keyframes tip{0%,70%{opacity:1}100%{opacity:0}}
 .top{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:9;width:46px;height:46px;border-radius:50%;background:var(--gold);color:var(--blk);display:grid;place-items:center;box-shadow:0 8px 20px #0009;opacity:0;transform:translateY(12px);pointer-events:none;transition:.3s}
 .top.show{opacity:1;transform:none;pointer-events:auto}
 .top svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-@media(min-width:561px){.top{right:calc(50% - 264px)}}
-@media(max-width:360px){.sec{padding-left:14px;padding-right:14px}.photo{margin-left:-14px;margin-right:-14px}.duo{gap:0 12px}.duo div{font-size:13px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ttl h2,.it,.duo div{opacity:1;transform:none}}
+@media(min-width:621px){.top{right:calc(50% - 294px)}}
+@media(max-width:360px){.hint{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.pn{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 <div class="app">
-  <header class="cover">
-    <img src="../img/carta/portada.jpg" alt="Coloquial · Café de experiencia" width="1000" height="1247">
-    <div class="contact">
-      <a href="https://wa.me/573123164982" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4 20l1.5-4.5a8.5 8.5 0 1 1 3 3z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-2-2-1-1 1c-1.5-.5-2.5-1.5-3-3l1-1-1-2z"/></svg>312 316 4982</a>
-      <a href="https://instagram.com/coloquialcoffee" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/></svg>@coloquialcoffee</a>
+  <header class="bar">
+    <div class="brow">
+      <a class="back" href="../enlaces/"><svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg>Inicio</a>
+      <span class="hint"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5M11 8v6M8 11h6"/></svg>Toca un panel para ampliarlo</span>
     </div>
+    <nav class="chips" id="chips" aria-label="Secciones del menú"></nav>
   </header>
-
-  <div class="bar">
-    <div class="brow"><b>Nuestra carta</b><a href="../enlaces/">WiFi y redes</a></div>
-    <nav class="chips" id="chips" aria-label="Secciones"></nav>
-  </div>
-
-  <main id="carta"></main>
-
+  <main id="panels"></main>
   <footer class="end">
-    <div class="links">
-      <a href="../enlaces/">WiFi, pagos y redes</a>
-      <a class="ghost" href="../">Ver menú con fotos</a>
-    </div>
-    <p class="fine">Kr 2A n° 6-90, Mariquita, Tolima · Precios en pesos colombianos.</p>
-    <img src="../img/carta/portada-pie.jpg" alt="" width="1000" height="389" loading="lazy">
+    <a href="../enlaces/">WiFi, pagos y redes</a>
+    <a class="ghost" href="../">Ver menú con fotos</a>
+    <p>Kr 2A n° 6-90, Mariquita, Tolima · Precios en pesos colombianos.</p>
   </footer>
 </div>
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Panel ampliado"><img id="vimg" alt=""></div>
+<div class="vctl"><button id="vz" aria-label="Ver completo">−</button><button id="vx" aria-label="Cerrar">×</button></div>
+<div class="vtip">Desliza para recorrer el panel</div>
 <button class="top" id="top" aria-label="Volver arriba"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
 
 <script>
 {
 const $=s=>document.querySelector(s);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const $$=n=>'$'+n.toLocaleString('es-CO');
-// i: [nombre, descripción, precio]   d: [[nombre, precio], ...] en dos columnas
-const S=[
- {id:'desayunos',t:'Desayunos',c:'Desayunos',th:'dark',i:[
-  ['Coloquial','Huevos al gusto, fruta, jugo de naranja, café, acompañado de tostadas o arepa',16500],
-  ['Huevos al gusto','Revueltos con el toque secreto, fritos en mantequilla o pericos',7000],
-  ['Huevos rancheros','Huevos revueltos con el toque secreto, en mantequilla con salchicha ranchera premium',10000],
-  ['Omelette jamón, tomate y pesto','Huevos, doble jamón, doble queso, tomate, tostadas y nuestra deliciosa salsa pesto de la casa',14000],
-  ['Omelette Coloquial','Huevos, maíz tierno, doble jamón, doble queso, tomate, champiñones, acompañados de tostadas',15500],
-  ['Omelette de carne desmechada','Huevos, carne desmechada, doble queso, salsa criolla, acompañado de tostadas',15500],
-  ['Tostada Coloquial Bacon x2','Pan, queso crema, aguacate, semillas de ajonjolí, tocineta',13500]]},
- {id:'vegetarianas',t:'Opciones Vegetarianas',c:'Vegetarianas',th:'dark',i:[
-  ['Parfait','Fruta, granola y yogurt griego',15000],
-  ['Omelette de maíz y champiñón','Huevos, queso, maíz, champiñones y tostadas',14000],
-  ['Tostada Coloquial x2','Pan, queso crema, aguacate, semillas de ajonjolí',10000],
-  ['Bowl','Champiñones, maíz, tomate, aguacate, huevo duro, salsa de la casa',17000],
-  ['Wrap','Tortilla, doble queso, lechuga, champiñones, salsa de la casa, tomate',18000],
-  ['Crema de tomate','Crema de tomate, queso, crema de leche, acompañada de nachos',15000],
-  ['Crema Sunrise','Crema de ahuyama, queso, crema de leche, acompañada de papa cabello de ángel',13000],
-  ['Nachos con salsa','Nachos, pico de gallo, guacamole y salsa de la casa',12000]]},
- {id:'sandwichs',t:'Sándwiches',c:'Sándwiches',th:'dark',sz:1,i:[
-  ['Sándwich ropa vieja','Pan artesanal, doble carne, doble queso, tomate, nuestra salsa criolla, lechuga, salsa de la casa',[17000,23900]],
-  ['Pollo','Pan artesanal, queso, tomate, lechuga y salsa de la casa',[17000,23900]],
-  ['Pollo y champiñones','Pan, doble queso, tomate, pollo, champiñones, lechuga y salsa de la casa',[19000,27500]]]},
- {id:'brunch',t:'Brunch',c:'Brunch',th:'cream',bowls:1,i:[
-  ['Wrap de atún','Tortilla, atún, pico de gallo, lechuga, salsa de la casa, tomate',22500],
-  ['Wrap de carne molida','Tortilla, carne molida, doble queso, lechuga, salsa de la casa, tomate',22500],
-  ['Desgranado de pollo','Papa cabello de ángel, pollo, tocineta, maíz tierno, doble queso, lechuga, salsa de la casa',26000],
-  ['Tentación de carne','Plátano maduro, doble carne desmechada, salsa criolla y doble queso',23000],
-  ['Tentación de pollo','Plátano maduro, doble pollo desmechado, salsa criolla y doble queso',23000],
-  ['Sopa Azteca','Crema de tomate, doble pollo desmechado, maíz tierno, queso, crema de leche, pico de gallo, acompañada de nachos',28000],
-  ['Nachos con carne','Nachos, carne molida, pico de gallo, guacamole y salsa de la casa',23000]]},
- {id:'hojaldres',t:'Hojaldres Artesanales',c:'Hojaldres',th:'cream',d:[['Dedos de queso',4500],['Hojaldre de arequipe',7000],['Hojaldre de carne',7000],['Hojaldre hawaiano',7000],['Hojaldre napolitano',7000],['Croissant jamón/queso',7000],['Hojaldre de pollo',7000],['Croissant chocolate',7000],['Croissant sencillo',5500]]},
- {id:'adicionales',t:'Adicionales',c:'Adicionales',th:'cream',d:[['Limón',500],['Pollo',6000],['Hielo',500],['Salsa de la casa',1000],['Michelado',2000],['Pico de gallo',1500],['Huevo',1500],['Salsa criolla',1500],['Queso',1500],['Maíz 50 gr',2500],['Jamón',1500],['Champiñón 30 gr',3500],['Carne molida',10000],['Tocineta unidad',3500],['Carne desmechada',6000],['Tostadas',1000]]},
- {id:'otras',t:'Otras Bebidas',c:'Otras bebidas',th:'cream',d:[['Agua natural Brisa',3500],['Agua con gas Brisa',3500],['Coca-Cola pet',6000],['Tamarindo',6000],['Bretaña',4000],['Té Hatsu',7000],['3 Cordilleras',11000],['Coronita',7000],['Copa de vino',15000],['Botella de vino',70000],['Cerveza Navarra mariquiteña',15500]]},
- {id:'filtrados',t:'Filtrados',c:'Filtrados',th:'dark',i:[
-  ['Varietales','Sabor único, residual excelente con notas a hogar',9000],
-  ['Especiales','Una taza diferenciada donde sorprendente es el resultado',14000],
-  ['Exóticos','Déjate llevar por lo excepcional y encontrarás sabores y aromas que van a romper las expectativas',20000]]},
- {id:'calientes',t:'Bebidas Calientes',c:'Calientes',th:'dark',i:[
-  ['Espresso','Extracción corta, intensa y equilibrada',4500],
-  ['Americano','Espresso más agua, la suavidad de un buen café',4500],
-  ['Aerocano','Bebida refrescante, con doble espresso, hielo y texturizado para darle sabor y cuerpo único',10000],
-  ['Macchiato','Espresso coronado de leche cremada',6000],
-  ['Capuchino','Mezcla de espresso y leche cremada',8000],
-  ['Con amaretto','Deliciosa mezcla alicorada',5000],
-  ['Con crema de whisky','Deliciosa mezcla alicorada cremosa',5000],
-  ['Capuchai','Mezcla de espresso con té chai, leche cremada, bebida cremosa como ninguna',13000],
-  ['Latte','Mezcla de espresso y leche, menos cremoso que el capuchino',8000],
-  ['Mocca','Deliciosa combinación entre el café de especialidad, lo dulce del cacao y la leche cremada',9500],
-  ['Café vienés','Doble espresso con azúcar, coronado con nuestra chantilly especial',10000],
-  ['Café bombón','Leche condensada, espresso, coronado con chantilly, un postre líquido como ninguno',8000],
-  ['Café campesino','Espresso, canela, panela, agua',6000],
-  ['Carajillo','Deliciosa combinación entre café y aguardiente tapa roja del Tolima',9000],
-  ['Chocolate','Preparación a base de cacao natural',7000],
-  ['Chocolate en leche','Cacao con leche cremada',9000],
-  ['Té chai en agua','Mezcla de té negro y especias del oriente',8000],
-  ['Té chai en leche','Con leche es más cremoso',10000],
-  ['Milo','Cremoso',9000]]},
- {id:'aromaticas',t:'Aromáticas',c:'Aromáticas',th:'cream',i:[
-  ['De la abuela','Menta, manzanilla, limoncillo, hierbabuena y jengibre',7000],
-  ['Frutos rojos','Mora, fresa, agraz, sandía y el toque de la casa',7000],
-  ['Frutos amarillos','Piña, maracuyá, mango, uchuvas y el toque de la casa',7000]]},
- {id:'aguapanelas',t:'Aguapanelas Orgánicas',c:'Aguapanelas',th:'cream',sub:'Caliente o fría',d:[['Natural orgánica',5000],['Jengibre',8000],['Maracuyá',8000],['Frutos rojos',8000]]},
- {id:'helado',t:'Con Helado',c:'Con helado',th:'cream',i:[
-  ['Bola de helado','Helado de vainilla con salsa de caramelo o salsa de chocolate',5000],
-  ['Malteada de café','Con espresso recién preparado',16000],
-  ['Malteada de vainilla','',18000],
-  ['Malteada de vino tinto','',22000]]},
- {id:'postres',t:'Postres',c:'Postres',th:'cream',photo:1,i:[
-  ['Almojábana','',12000],['Amapola con maracuyá','',11000],['Chocolate','',11000],['Red velvet','',11000],['Zanahoria','',11000],
-  ['Pídela con adición de helado','',15000],['Cheesecake Coloquial con cáscara de café','',14000],['Cheesecake de frutos amarillos','',11000],
-  ['Cheesecake con salsa de frutos rojos','',11000],['Cheesecake con salsa de caramelo','',11000]]},
- {id:'frias',t:'Bebidas Frías',c:'Bebidas frías',th:'dark',i:[
-  ['Frappé de café','Refrescante combinación de doble espresso, leche y azúcar frapeados',14000],
-  ['Affogato','Postre combinado entre helado de vainilla y el delicioso espresso',9000],
-  ['Affogato Coloquial','Déjate sorprender donde delicioso es apenas el comienzo, contiene licor',14000],
-  ['Latte frío','Déjate sorprender donde delicioso es apenas el comienzo, contiene licor',13000],
-  ['Mocca frío','Doble espresso, cacao, leche cremada servido en hielo, delicioso y refrescante',16000],
-  ['Té chai frappé','Mezcla de té negro y especias del oriente frapeado con leche y hielo',14000],
-  ['Milo frappé','Delicioso Milo frapeado en el punto exacto',14000],
-  ['Coldbrew','Extracción lenta de 18 horas, una verdadera preparación de café frío',9000],
-  ['Coldbrew soda','Extracción lenta de 18 horas, una verdadera preparación de café frío',11000],
-  ['Coldbrew verano','Mezcla de coldbrew más jugo de naranja recién exprimido y el toque de la soda',14000],
-  ['Soda + espresso','Es como una gaseosa de café pero sin azúcar',10000],
-  ['Piña colada','Deliciosa preparación frapeada de inconfundible piña colada',14000],
-  ['Coctel de piña colada','Deliciosa preparación frapeada de inconfundible piña colada',25000]]},
- {id:'sodas',t:'Sodas y Limonadas',c:'Sodas y limonadas',th:'dark',i:[
-  ['Soda italiana','Mezcla de frutas amarillas o rojas hechas en casa con el toque refrescante de la soda',14000],
-  ['Soda sabores','Deliciosa mezcla de siropes y soda',12000],
-  ['Limonada de café','Mezcla de limonada natural con coldbrew',14000],
-  ['Limonada cerezada','Con trozos de cereza',14000],
-  ['Limonada de vino tinto','Para los más atrevidos y amantes al vino tinto',18000],
-  ['Limonada de sandía','La elegida de la casa, con trozos de fruta',14000]],
-  d:[['Natural',8000],['Coco',12000],['Panela',8000],['Hierbabuena',10000]]},
- {id:'jugos',t:'Jugos Naturales',c:'Jugos',th:'dark',d:[['En agua',8000],['En soda',12000],['En leche',9000],['Maracuyá adicional',1000]]}
+const P=[
+ ['01-portada','Portada','Portada: Coloquial, café de experiencia',2679],
+ ['02-desayunos','Desayunos · Sándwiches','Desayunos, opciones vegetarianas y sándwiches',2690],
+ ['03-brunch','Brunch · Hojaldres · Bebidas','Brunch, hojaldres artesanales, adicionales y otras bebidas',2682],
+ ['04-cafes','Filtrados · Calientes','Filtrados y bebidas calientes',2691],
+ ['05-aromaticas-postres','Aromáticas · Postres','Aromáticas, aguapanelas, con helado y postres',2683],
+ ['06-bebidas-frias','Bebidas frías · Sodas · Jugos','Bebidas frías, sodas y limonadas, y jugos naturales',2679]
 ];
-const row=([n,d,p])=>`<div class="it"><b>${esc(n)}</b>${Array.isArray(p)?`<span class="pr pr2"><span><small>20 CM</small>${$$(p[0])}</span><span><small>30 CM</small>${$$(p[1])}</span></span>`:`<span class="pr">${$$(p)}</span>`}${d?`<p>${esc(d)}</p>`:''}</div>`;
-const duo=d=>`<div class="duo">${d.map(([n,p])=>`<div><span>${esc(n)}</span><span>${$$(p)}</span></div>`).join('')}</div>`;
-$('#carta').innerHTML=S.map(s=>`<section class="sec ${s.th}" id="${s.id}"><div class="ttl"><h2>${s.t}</h2></div>${s.sub?`<p class="sub">${s.sub}</p>`:''}
-  ${s.bowls?`<div class="it" style="border:0"><b>Bowls</b><p>Nuestra base: champiñones, maíz, tomate, aguacate, huevo duro, salsa de la casa. Elige tu proteína:</p></div><div class="prot">${[['Carne desmechada',25000],['Carne molida',25000],['Atún',25000],['Pollo',25000]].map(([n,p])=>`<span>${n}<i>${$$(p)}</i></span>`).join('')}</div>`:''}
-  ${(s.i||[]).map(row).join('')}${s.d?(s.i?'<p class="sub" style="margin:18px 0 6px">Limonadas</p>':'')+duo(s.d):''}
-  ${s.photo?`<span class="photo"><img src="../img/carta/postre.jpg" alt="Cheesecake con salsa de frutos rojos" width="1000" height="646" loading="lazy"></span>`:''}</section>`).join('');
-$('#chips').innerHTML=S.map((s,i)=>`<button class="chip${i?'':' on'}" data-to="${s.id}">${s.c}</button>`).join('');
+$('#chips').innerHTML=P.map(([id,l],i)=>`<button class="chip${i?'':' on'}" data-to="p-${id}">${l}</button>`).join('');
+$('#panels').innerHTML=P.map(([id,,alt,h],i)=>`<button class="pn" id="p-${id}" data-img="../img/carta/${id}.jpg" aria-label="Ampliar: ${alt}"><img src="../img/carta/${id}.jpg" alt="Menú Coloquial — ${alt}" width="1240" height="${h}"${i>1?' loading="lazy"':''}>${i?'<span class="zoom"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5M11 8v6M8 11h6"/></svg>Ampliar</span>':''}</button>`).join('');
 
-// animación de entrada (escalonada por fila)
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{rootMargin:'0px 0px -12% 0px'});
-document.querySelectorAll('.sec').forEach(s=>{s.querySelectorAll('.it,.duo div').forEach((r,k)=>r.style.transitionDelay=Math.min(k,12)*45+'ms');io.observe(s);});
-// secciones activas
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{rootMargin:'0px 0px -5% 0px'});
+document.querySelectorAll('.pn').forEach(p=>io.observe(p));
 let lock=0;
 const setChip=id=>document.querySelectorAll('.chip').forEach(c=>{const on=c.dataset.to===id;c.classList.toggle('on',on);if(on){const p=c.parentElement;p.scrollTo({left:c.offsetLeft-p.clientWidth/2+c.clientWidth/2,behavior:'smooth'});}});
-const spy=new IntersectionObserver(es=>{if(Date.now()<lock)return;es.forEach(e=>{if(e.isIntersecting)setChip(e.target.id);});},{rootMargin:'-35% 0px -60% 0px'});
-document.querySelectorAll('.sec').forEach(s=>spy.observe(s));
-$('#chips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;lock=Date.now()+900;setChip(c.dataset.to);const s=document.getElementById(c.dataset.to);s.classList.add('in');s.scrollIntoView({behavior:'smooth',block:'start'});});
+const spy=new IntersectionObserver(es=>{if(Date.now()<lock)return;es.forEach(e=>{if(e.isIntersecting)setChip(e.target.id);});},{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('.pn').forEach(p=>spy.observe(p));
+$('#chips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;lock=Date.now()+900;setChip(c.dataset.to);const t=document.getElementById(c.dataset.to);t.classList.add('in');t.scrollIntoView({behavior:'smooth',block:'start'});});
+
+const V=$('#viewer');
+const open=src=>{$('#vimg').src=src;V.classList.remove('fit');V.classList.add('open');$('#vz').textContent='−';document.body.style.overflow='hidden';V.scrollTo(0,0);};
+const close=()=>{V.classList.remove('open');document.body.style.overflow='';};
+$('#panels').addEventListener('click',e=>{const p=e.target.closest('.pn');if(p)open(p.dataset.img);});
+$('#vz').addEventListener('click',()=>{const fit=V.classList.toggle('fit');$('#vz').textContent=fit?'+':'−';$('#vz').setAttribute('aria-label',fit?'Ampliar':'Ver completo');V.scrollTo(0,0);});
+$('#vx').addEventListener('click',close);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
 addEventListener('scroll',()=>$('#top').classList.toggle('show',scrollY>900),{passive:true});
 $('#top').addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
 }
