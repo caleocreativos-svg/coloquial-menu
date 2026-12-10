@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1c140f">
+<title>Coloquial · Tienda</title>
+<meta name="description" content="Tienda de Coloquial – Café de experiencia: café de especialidad y productos de barismo con envíos a toda Colombia.">
+<link rel="icon" href="../img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tienda de café de autor, cálida y ordenada; comprar debe tomar tres toques.
+   IDEA: la estantería de Coloquial: bolsas de café con etiqueta y herramientas de barismo sobre papel crema.
+   PICTURE: bolsas de café dibujadas con la etiqueta de cada origen; carrito que sale desde abajo.
+   COLOUR and TYPE: crema #f5eee3, espresso #3a2a1f, dorado #c9a36a; Cormorant Garamond + Montserrat, igual que la página de enlaces.
+   LAYOUT: portada oscura, filtros, cuadrícula de 2 columnas, ficha del producto, carrito con envío a WhatsApp. */
+:root{color-scheme:light;--bg:#f5eee3;--paper:#fbf7f1;--ink:#3a2a1f;--ink2:#7a6655;--line:#e3d7c6;--esp:#3a2a1f;--gold:#c9a36a;--wa:#1f9d55}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;background:#ebe2d4;color:var(--ink);font:15px/1.5 Montserrat,system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.serif{font-family:"Cormorant Garamond",Georgia,serif}
+.app{max-width:520px;margin:0 auto;background:var(--bg);min-height:100dvh;box-shadow:0 0 60px #3a2a1f22;padding-bottom:110px;overflow:clip}
+
+/* portada */
+.hero{position:relative;color:#f5eee3;text-align:center;padding:calc(14px + env(safe-area-inset-top)) 22px 34px;background:radial-gradient(90% 70% at 50% 30%,#4a3628 0,#1c140f 65%);border-radius:0 0 30px 30px}
+.hrow{display:flex;justify-content:space-between;align-items:center}
+.round{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#f5eee31a;color:#f5eee3;text-decoration:none}
+.hero .lg{width:150px;margin:6px auto 10px;display:block;animation:fade 1s ease both}
+.hero h1{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:44px;line-height:1;margin:0;animation:fade 1s .15s ease both}
+.hero p{margin:8px auto 0;max-width:300px;font-size:13.5px;color:#f5eee3bf;animation:fade 1s .3s ease both}
+.ship{display:inline-flex;align-items:center;gap:8px;margin-top:16px;background:#c9a36a26;border:1px solid #c9a36a66;color:#f0d9a8;border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:600;animation:fade 1s .45s ease both}
+.ship .ico{width:18px;height:18px}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}}
+.demo{margin:14px 18px 0;background:#fff4d6;border:1px dashed #c9a36a;border-radius:14px;padding:10px 14px;font-size:12.5px;color:#6b5228}
+
+/* filtros */
+.filters{position:sticky;top:0;z-index:10;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:14px 18px 10px;background:linear-gradient(#f5eee3 80%,#f5eee300)}
+.filters::-webkit-scrollbar{display:none}
+.f{flex:none;height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:13px;font-weight:600;color:var(--ink2);transition:.25s}
+.f.on{background:var(--esp);color:#f5eee3;border-color:var(--esp)}
+
+/* productos */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:6px 18px}
+.card{position:relative;display:flex;flex-direction:column;text-align:left;background:#fff;border-radius:20px;box-shadow:0 6px 18px #3a2a1f12;overflow:hidden;animation:up .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+.card .im{aspect-ratio:1;background:radial-gradient(circle at 50% 40%,#fbf7f1,#efe4d2);display:grid;place-items:center;overflow:hidden}
+.card .im svg,.card .im img{width:78%;height:78%;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.card .im img{width:100%;height:100%;object-fit:cover}
+.card:hover .im svg,.card:hover .im img{transform:scale(1.06) rotate(-2deg)}
+.card .tag{position:absolute;top:10px;left:10px;background:var(--esp);color:#f5eee3;font-size:10.5px;font-weight:700;letter-spacing:.04em;border-radius:999px;padding:3px 9px}
+.card .bd{padding:10px 12px 12px;display:flex;flex-direction:column;gap:2px;flex:1}
+.card b{font-size:14px;line-height:1.25}
+.card small{font-size:11.5px;color:var(--ink2)}
+.card .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:8px}
+.card .pr{font-weight:700;font-size:15px;font-variant-numeric:tabular-nums}
+.card .pr span{font-size:10.5px;font-weight:500;color:var(--ink2);display:block;line-height:1}
+.add{width:36px;height:36px;border-radius:50%;background:var(--esp);color:#f5eee3;display:grid;place-items:center;transition:transform .25s}
+.add:active{transform:scale(.9)}
+.add .ico{width:18px;height:18px;stroke-width:2.2}
+.empty{text-align:center;color:var(--ink2);padding:40px 20px}
+.trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:26px 18px 0}
+.trust div{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px 8px;text-align:center;font-size:11.5px;color:var(--ink2)}
+.trust .ico{color:var(--gold);margin:0 auto 4px;display:block}
+.trust b{display:block;color:var(--ink);font-size:12.5px}
+.foot{text-align:center;font-size:11.5px;color:var(--ink2);margin:24px 18px 0;line-height:1.7}
+.foot a{color:var(--ink)}
+
+/* botón carrito */
+.cartbtn{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));z-index:20;width:min(484px,calc(100% - 36px));height:58px;border-radius:18px;background:var(--esp);color:#f5eee3;display:flex;align-items:center;gap:12px;padding:0 18px;box-shadow:0 14px 30px #3a2a1f55;transition:transform .35s cubic-bezier(.3,1.4,.5,1),opacity .3s}
+.cartbtn.hide{transform:translate(-50%,120px);opacity:0;pointer-events:none}
+.cartbtn .n{min-width:26px;height:26px;border-radius:13px;background:var(--gold);color:var(--esp);font-weight:700;font-size:13px;display:grid;place-items:center;padding:0 6px}
+.cartbtn .t{flex:1;text-align:left;font-weight:600}
+.cartbtn b{font-variant-numeric:tabular-nums}
+.cartbtn.bump .n{animation:bump .45s cubic-bezier(.3,1.8,.5,1)}
+@keyframes bump{40%{transform:scale(1.45)}}
+
+/* hojas */
+.sheet{position:fixed;inset:0;z-index:40;display:none;align-items:flex-end;justify-content:center;background:#1c140f80}
+.sheet.open{display:flex;animation:fd .25s}
+@keyframes fd{from{opacity:0}}
+.panel{position:relative;width:min(520px,100%);max-height:92dvh;overflow:auto;background:var(--bg);border-radius:26px 26px 0 0;padding:18px 20px calc(22px + env(safe-area-inset-bottom));animation:rise .4s cubic-bezier(.2,.9,.3,1.05)}
+@keyframes rise{from{transform:translateY(70px);opacity:0}}
+.grab{width:44px;height:5px;border-radius:9px;background:#3a2a1f30;margin:-4px auto 12px}
+.x{position:absolute;right:10px;top:10px;width:44px;height:44px;font-size:28px;color:var(--ink2)}
+.pimg{aspect-ratio:4/3;border-radius:20px;background:radial-gradient(circle at 50% 40%,#fbf7f1,#e9dcc6);display:grid;place-items:center;margin-bottom:14px;overflow:hidden}
+.pimg svg{height:86%;animation:float 4s ease-in-out infinite}
+.pimg img{width:100%;height:100%;object-fit:cover}
+@keyframes float{50%{transform:translateY(-6px) rotate(-1.5deg)}}
+.panel h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:32px;line-height:1.05;margin:0}
+.panel .kick{font-size:12px;color:var(--gold);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.panel .desc{font-size:14px;color:var(--ink2);margin:8px 0 4px}
+.notes{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.notes span{font-size:12px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 11px}
+.opt{margin-top:16px}
+.opt label{display:block;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink2);margin-bottom:8px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{height:40px;padding:0 14px;border-radius:12px;background:#fff;border:1.5px solid var(--line);font-size:13px;font-weight:600;transition:.2s}
+.seg button.on{border-color:var(--esp);background:var(--esp);color:#f5eee3}
+.buy{display:flex;align-items:center;gap:12px;margin-top:20px}
+.qty{display:flex;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;height:52px}
+.qty button{width:44px;height:52px;font-size:20px;font-weight:600}
+.qty span{min-width:26px;text-align:center;font-weight:700}
+.cta{flex:1;height:52px;border-radius:14px;background:var(--esp);color:#f5eee3;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px}
+.cta b{font-variant-numeric:tabular-nums}
+.line{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.line .th{width:58px;height:58px;border-radius:14px;background:#fff;display:grid;place-items:center;flex:none;overflow:hidden}
+.line .th svg{height:84%}
+.line .th img{width:100%;height:100%;object-fit:cover}
+.line .tx{flex:1}
+.line b{display:block;font-size:14px;line-height:1.25}
+.line small{color:var(--ink2);font-size:12px}
+.line .qty{height:38px;border-radius:12px}
+.line .qty button{width:34px;height:38px;font-size:17px}
+.line .lp{font-weight:700;font-size:14px;min-width:72px;text-align:right;font-variant-numeric:tabular-nums}
+.sum{display:flex;justify-content:space-between;font-size:15px;margin-top:14px}
+.sum.tot{font-size:19px;font-weight:700;margin-top:6px}
+.shipnote{font-size:12.5px;color:var(--ink2);background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:10px}
+.form{display:grid;gap:10px;margin-top:16px}
+.form input,.form textarea{width:100%;font-size:16px;border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px 14px;min-height:48px}
+.form textarea{min-height:70px;resize:vertical}
+.form .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wa{width:100%;height:56px;border-radius:16px;background:var(--wa);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px;text-decoration:none}
+.wa[aria-disabled=true]{opacity:.5;pointer-events:none}
+.err{color:#b23b2e;font-size:12.5px;min-height:18px;margin-top:6px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:var(--esp);color:#f5eee3;padding:10px 18px;border-radius:999px;font-size:13px;opacity:0;transition:.3s;pointer-events:none;white-space:nowrap;z-index:50}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:360px){.grid{gap:8px;padding:6px 12px}.card b{font-size:13px}.form .two{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></symbol>
+ <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+ <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+ <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></symbol>
+ <symbol id="i-bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="6" ry="8.5" transform="rotate(30 12 12)"/><path d="M9 6c4 3 2 9 6 12"/></symbol>
+ <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 20l1.5-4.5a8.5 8.5 0 1 1 3 3z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-2-2-1-1 1c-1.5-.5-2.5-1.5-3-3l1-1-1-2z"/></symbol>
+ <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+</svg>
+
+<div class="app">
+  <header class="hero">
+    <div class="hrow"><a class="round" href="../enlaces/" aria-label="Volver"><svg class="ico"><use href="#i-back"/></svg></a><button class="round" id="openCart2" aria-label="Ver carrito"><svg class="ico"><use href="#i-bag"/></svg></button></div>
+    <img class="lg" src="../img/logo-claro.png" alt="Coloquial · Café de experiencia">
+    <h1>Tienda</h1>
+    <p>Café de especialidad y herramientas de barismo para preparar en casa la experiencia Coloquial.</p>
+    <span class="ship"><svg class="ico"><use href="#i-truck"/></svg>Envíos a toda Colombia</span>
+  </header>
+  <p class="demo" id="demo" hidden><b>Catálogo de ejemplo.</b> Los productos y precios de esta vista son de muestra y se reemplazan por los reales de la tienda.</p>
+  <nav class="filters" id="filters" aria-label="Categorías"></nav>
+  <main class="grid" id="grid"></main>
+  <section class="trust">
+    <div><svg class="ico"><use href="#i-truck"/></svg><b>Envío nacional</b>Por transportadora</div>
+    <div><svg class="ico"><use href="#i-chat"/></svg><b>Pedido fácil</b>Confirmas por WhatsApp</div>
+    <div><svg class="ico"><use href="#i-bean"/></svg><b>Tostión fresca</b>Café de especialidad</div>
+  </section>
+  <p class="foot">Coloquial · Café de experiencia<br>Kr 2A n° 6-90, Mariquita, Tolima · <a href="https://wa.me/573123164982">312 316 4982</a><br>Precios en pesos colombianos. El envío se cotiza según tu ciudad.</p>
+</div>
+
+<button class="cartbtn hide" id="cartbtn"><span class="n" id="cn">0</span><span class="t">Ver carrito</span><b id="ct">$0</b></button>
+
+<div class="sheet" id="pSheet" role="dialog" aria-modal="true" aria-labelledby="pName"><div class="panel" id="pPanel"></div></div>
+<div class="sheet" id="cSheet" role="dialog" aria-modal="true" aria-label="Carrito"><div class="panel" id="cPanel"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+/* ====== CATÁLOGO DE LA TIENDA: edita aquí ======
+   DEMO: true muestra el aviso de catálogo de ejemplo. Ponlo en false con los productos reales.
+   Cada producto: id único, cat (una de CATS), nombre, desc, precio base,
+   opciones: [{nombre, valores:[[etiqueta, precio extra]]}]. foto: ruta opcional (ej. '../img/tienda/cafe.jpg');
+   sin foto se dibuja una bolsa de café (arte:'bolsa', color) o un ícono (arte:'v60','prensa','molino','jarra','taza','kit'). */
+const DEMO = true;
+const WHATSAPP = '573123164982';
+const CATS = [['cafe','Café'],['metodos','Métodos'],['accesorios','Accesorios'],['regalos','Regalos']];
+const P = [
+ {id:'tolima',cat:'cafe',nombre:'Café Coloquial · Origen Tolima',desc:'Café de especialidad del Tolima, tostión media.',notas:['Panela','Cacao','Frutos rojos'],precio:32000,tag:'Favorito',arte:'bolsa',color:'#3a2a1f',
+  opciones:[{nombre:'Presentación',valores:[['250 g',0],['500 g',28000]]},{nombre:'Molienda',valores:[['En grano',0],['Media (filtrados)',0],['Fina (espresso)',0]]}]},
+ {id:'exotico',cat:'cafe',nombre:'Café Exótico',desc:'Lote especial de proceso diferenciado, para tomarlo en filtrado.',notas:['Floral','Frutal','Dulce'],precio:45000,arte:'bolsa',color:'#7a3b2e',
+  opciones:[{nombre:'Presentación',valores:[['250 g',0]]},{nombre:'Molienda',valores:[['En grano',0],['Media (filtrados)',0]]}]},
+ {id:'espresso',cat:'cafe',nombre:'Blend Espresso',desc:'Mezcla de la casa pensada para espresso y bebidas con leche.',notas:['Chocolate','Caramelo'],precio:30000,arte:'bolsa',color:'#a9824a',
+  opciones:[{nombre:'Presentación',valores:[['250 g',0],['500 g',26000]]},{nombre:'Molienda',valores:[['En grano',0],['Fina (espresso)',0]]}]},
+ {id:'v60',cat:'metodos',nombre:'Gotero V60',desc:'Método de filtrado para tazas limpias y aromáticas.',precio:85000,arte:'v60'},
+ {id:'prensa',cat:'metodos',nombre:'Prensa francesa',desc:'Taza con cuerpo, sencilla de preparar en casa.',precio:95000,arte:'prensa'},
+ {id:'molino',cat:'accesorios',nombre:'Molino manual',desc:'Muele al momento y ajusta la molienda a tu método.',precio:120000,arte:'molino'},
+ {id:'jarra',cat:'accesorios',nombre:'Jarra cuello de cisne',desc:'Control del chorro para filtrados.',precio:110000,arte:'jarra'},
+ {id:'filtros',cat:'accesorios',nombre:'Filtros de papel V60',desc:'Paquete de filtros para gotero V60.',precio:28000,arte:'filtros'},
+ {id:'taza',cat:'accesorios',nombre:'Taza Coloquial',desc:'Taza de cerámica con el logo de la casa.',precio:35000,arte:'taza'},
+ {id:'kit',cat:'regalos',nombre:'Kit de inicio',desc:'Café Coloquial 250 g, gotero V60 y filtros, listo para regalar.',precio:135000,tag:'Regalo',arte:'kit'}
+];
+/* ================================================ */
+
+const $=s=>document.querySelector(s);
+const ic=id=>`<svg class="ico"><use href="#i-${id}"/></svg>`;
+const fmt=n=>'$'+Math.round(n).toLocaleString('es-CO');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),1600);};
+if(DEMO)$('#demo').hidden=false;
+
+// ilustraciones de producto
+const ART={
+ bolsa:c=>`<svg viewBox="0 0 120 140" aria-hidden="true"><ellipse cx="60" cy="132" rx="38" ry="5" fill="#3a2a1f" opacity=".14"/><path d="M28 22h64l6 104a6 6 0 0 1-6 6H28a6 6 0 0 1-6-6z" fill="${c}"/><path d="M28 22h64l2 14H26z" fill="#000" opacity=".18"/><path d="M34 22l-4-12h60l-4 12" fill="${c}"/><path d="M30 10h60" stroke="#000" stroke-opacity=".25" stroke-width="2"/><rect x="34" y="52" width="52" height="56" rx="6" fill="#f5eee3"/><path d="M46 66h28v5c0 7-6 12-14 12s-14-5-14-12z" fill="none" stroke="${c}" stroke-width="2.6"/><path d="M74 68c4 0 6 2 6 4s-2 4-6 4" fill="none" stroke="${c}" stroke-width="2.4"/><path d="M54 62c-1-2 1-3 0-5M60 62c-1-2 1-3 0-5" stroke="${c}" stroke-width="1.8" fill="none" stroke-linecap="round"/><rect x="42" y="90" width="36" height="3" rx="1.5" fill="${c}" opacity=".8"/><rect x="48" y="97" width="24" height="2.4" rx="1.2" fill="${c}" opacity=".5"/><path d="M36 30c-2 30-2 70 0 92" stroke="#fff" stroke-opacity=".16" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`,
+ v60:()=>`<svg viewBox="0 0 120 140" aria-hidden="true"><ellipse cx="60" cy="132" rx="40" ry="5" fill="#3a2a1f" opacity=".14"/><path d="M34 90h52l-4 36a6 6 0 0 1-6 5H44a6 6 0 0 1-6-5z" fill="#ffffff" stroke="#c9b89c" stroke-width="2"/><path d="M38 106h44l-2 18a5 5 0 0 1-5 4H45a5 5 0 0 1-5-4z" fill="#3a2a1f"/><path d="M24 30h72l-24 48H48z" fill="#f5eee3" stroke="#3a2a1f" stroke-width="3" stroke-linejoin="round"/><path d="M22 30h76" stroke="#3a2a1f" stroke-width="5" stroke-linecap="round"/><path d="M44 78h32v8H44z" fill="#3a2a1f"/><path d="M60 88v10" stroke="#3a2a1f" stroke-width="3" stroke-linecap="round"/><path d="M36 38l16 32" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>`,
+ prensa:()=>`<svg viewBox="0 0 120 140" aria-hidden="true"><ellipse cx="60" cy="132" rx="38" ry="5" fill="#3a2a1f" opacity=".14"/><rect x="34" y="38" width="48" height="88" rx="6" fill="#fff" fill-opacity=".6" stroke="#3a2a1f" stroke-width="3"/><rect x="38" y="66" width="40" height="56" rx="3" fill="#4a2c1a"/><path d="M38 66h40" stroke="#c98d55" stroke-width="4"/><path d="M82 52h8a6 6 0 0 1 6 6v36a6 6 0 0 1-6 6h-8" fill="none" stroke="#3a2a1f" stroke-width="5"/><path d="M30 32h56" stroke="#3a2a1f" stroke-width="6" stroke-linecap="round"/><path d="M58 32V10" stroke="#3a2a1f" stroke-width="4"/><circle cx="58" cy="8" r="5" fill="#c9a36a"/><path d="M42 44v70" stroke="#fff" stroke-width="3" stroke-opacity=".8" stroke-linecap="round"/></svg>`,
+ molino:()=>`<svg viewBox="0 0 120 140" aria-hidden="true"><ellipse cx="60" cy="132" rx="32" ry="5" fill="#3a2a1f" opacity=".14"/><rect x="40" y="46" width="40" height="82" rx="10" fill="#3a2a1f"/><rect x="40" y="88" width="40" height="8" fill="#c9a36a"/><path d="M48 50v70" stroke="#fff" stroke-opacity=".2" stroke-width="4" stroke-linecap="round"/><rect x="52" y="34" width="16" height="12" rx="3" fill="#a9824a"/><path d="M60 34V22h34" stroke="#a9824a" stroke-width="5" stroke-linecap="round" fill="none"/><circle cx="96" cy="22" r="8" fill="#5a3d2a"/></svg>`,
+ jarra:()=>`<svg viewBox="0 0 120 140" aria-hidden="true"><ellipse cx="58" cy="132" rx="38" ry="5" fill="#3a2a1f" opacity=".14"/><path d="M30 60h48v62a6 6 0 0 1-6 6H36a6 6 0 0 1-6-6z" fill="#3a2a1f"/><path d="M30 60h48" stroke="#a9824a" stroke-width="5" stroke-linecap="round"/><path d="M30 76C14 70 12 50 8 34" stroke="#3a2a1f" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M78 70h8a8 8 0 0 1 8 8v26a8 8 0 0 1-8 8h-8" fill="none" stroke="#a9824a" stroke-width="5"/><path d="M38 68v52" stroke="#fff" stroke-opacity=".2" stroke-width="4" stroke-linecap="round"/></svg>`,
+ filtros:()=>`<svg viewBox="0 0 120 140" aria-hidden="true"><ellipse cx="60" cy="132" rx="38" ry="5" fill="#3a2a1f" opacity=".14"/><path d="M22 40h56l-20 58H42z" fill="#f2e8d6" stroke="#c9b89c" stroke-width="2" transform="rotate(-8 50 70)"/><path d="M38 44h56l-20 58H58z" fill="#fff" stroke="#c9b89c" stroke-width="2"/><path d="M48 52l14 40" stroke="#e7dcc8" stroke-width="2"/><rect x="34" y="104" width="52" height="22" rx="4" fill="#3a2a1f"/><rect x="44" y="112" width="32" height="3" rx="1.5" fill="#c9a36a"/></svg>`,
+ taza:()=>`<svg viewBox="0 0 120 140" aria-hidden="true"><ellipse cx="58" cy="128" rx="44" ry="7" fill="#3a2a1f" opacity=".14"/><ellipse cx="56" cy="118" rx="44" ry="9" fill="#e9dcc6"/><path d="M84 68h6a12 12 0 0 1 0 24h-8" fill="none" stroke="#f5eee3" stroke-width="7"/><path d="M26 58h60v24c0 18-14 30-30 30S26 100 26 82z" fill="#f5eee3"/><path d="M26 58h60v24c0 18-14 30-30 30S26 100 26 82z" fill="none" stroke="#d8c9b0" stroke-width="1.5"/><ellipse cx="56" cy="58" rx="30" ry="6" fill="#4a2c1a"/><path d="M46 78h20v3c0 5-4 8-10 8s-10-3-10-8z" fill="none" stroke="#c9a36a" stroke-width="2"/><path d="M48 44c-3-4 3-6 0-10M58 44c-3-4 3-6 0-10M68 44c-3-4 3-6 0-10" stroke="#c9a36a" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>`,
+ kit:()=>`<svg viewBox="0 0 120 140" aria-hidden="true"><ellipse cx="60" cy="130" rx="46" ry="6" fill="#3a2a1f" opacity=".14"/><rect x="14" y="58" width="92" height="68" rx="6" fill="#3a2a1f"/><path d="M14 72h92" stroke="#000" stroke-opacity=".2" stroke-width="2"/><rect x="54" y="58" width="12" height="68" fill="#c9a36a"/><rect x="10" y="48" width="100" height="18" rx="4" fill="#4a3628"/><rect x="54" y="48" width="12" height="18" fill="#c9a36a"/><path d="M60 48c-10-16-30-14-24-2 4 6 16 4 24 2zM60 48c10-16 30-14 24-2-4 6-16 4-24 2z" fill="none" stroke="#c9a36a" stroke-width="4" stroke-linejoin="round"/></svg>`
+};
+const art=p=>p.foto?`<img src="${esc(p.foto)}" alt="${esc(p.nombre)}" loading="lazy">`:(ART[p.arte]||ART.bolsa)(p.color||'#3a2a1f');
+
+// catálogo
+let cat='todo';
+$('#filters').innerHTML=[['todo','Todo'],...CATS].map(([k,l])=>`<button class="f${k===cat?' on':''}" data-cat="${k}">${l}</button>`).join('');
+function drawGrid(){
+  const list=P.filter(p=>cat==='todo'||p.cat===cat);
+  $('#grid').innerHTML=list.length?list.map((p,i)=>`<article class="card" style="animation-delay:${i*50}ms"><button class="im" data-open="${p.id}" aria-label="Ver ${esc(p.nombre)}">${art(p)}</button>${p.tag?`<span class="tag">${esc(p.tag)}</span>`:''}<div class="bd"><b>${esc(p.nombre)}</b><small>${esc((CATS.find(c=>c[0]===p.cat)||['',''])[1])}</small><div class="row"><span class="pr">${p.opciones?'<span>Desde</span>':''}${fmt(p.precio)}</span><button class="add" data-open="${p.id}" aria-label="Agregar ${esc(p.nombre)}">${ic('plus')}</button></div></div></article>`).join(''):'<p class="empty">Pronto tendremos productos en esta categoría.</p>';
+}
+drawGrid();
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('.f');if(!b)return;cat=b.dataset.cat;document.querySelectorAll('.f').forEach(x=>x.classList.toggle('on',x===b));drawGrid();});
+
+// carrito (se guarda solo en este celular)
+let cart=[];try{cart=JSON.parse(localStorage.getItem('coloquial-carrito')||'[]').filter(l=>P.some(p=>p.id===l.id));}catch(e){cart=[];}
+const save=()=>{try{localStorage.setItem('coloquial-carrito',JSON.stringify(cart));}catch(e){}};
+const unit=l=>{const p=P.find(x=>x.id===l.id);return p.precio+(l.extra||0);};
+const total=()=>cart.reduce((s,l)=>s+unit(l)*l.q,0);
+function drawBtn(bump){const n=cart.reduce((s,l)=>s+l.q,0),b=$('#cartbtn');$('#cn').textContent=n;$('#ct').textContent=fmt(total());b.classList.toggle('hide',!n);if(bump){b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump');}}
+drawBtn();
+
+// ficha
+let cur=null,sel=[],q=1;
+function openProduct(id){
+  cur=P.find(p=>p.id===id);sel=(cur.opciones||[]).map(()=>0);q=1;drawProduct();openSheet('#pSheet');
+}
+function price(){return cur.precio+(cur.opciones||[]).reduce((s,o,i)=>s+o.valores[sel[i]][1],0);}
+function drawProduct(){
+  const p=cur;
+  $('#pPanel').innerHTML=`<div class="grab"></div><button class="x" data-close aria-label="Cerrar">×</button>
+   <div class="pimg">${art(p)}</div>
+   <div class="kick">${esc((CATS.find(c=>c[0]===p.cat)||['',''])[1])}</div><h2 id="pName">${esc(p.nombre)}</h2>
+   <p class="desc">${esc(p.desc||'')}</p>${p.notas?`<div class="notes">${p.notas.map(n=>`<span>${esc(n)}</span>`).join('')}</div>`:''}
+   ${(p.opciones||[]).map((o,i)=>`<div class="opt"><label>${esc(o.nombre)}</label><div class="seg">${o.valores.map(([v,x],k)=>`<button class="${k===sel[i]?'on':''}" data-o="${i}" data-v="${k}">${esc(v)}${x?` (+${fmt(x)})`:''}</button>`).join('')}</div></div>`).join('')}
+   <div class="buy"><div class="qty"><button data-q="-1" aria-label="Menos">−</button><span>${q}</span><button data-q="1" aria-label="Más">+</button></div><button class="cta" id="addCart">Agregar <b>${fmt(price()*q)}</b></button></div>`;
+}
+$('#pPanel').addEventListener('click',e=>{
+  const o=e.target.closest('[data-o]');if(o){sel[+o.dataset.o]=+o.dataset.v;drawProduct();return;}
+  const d=e.target.closest('[data-q]');if(d){q=Math.max(1,Math.min(20,q+ +d.dataset.q));drawProduct();return;}
+  if(e.target.closest('#addCart')){
+    const desc=(cur.opciones||[]).map((o,i)=>o.valores[sel[i]][0]).join(' · ');
+    const extra=price()-cur.precio,key=cur.id+'|'+desc;
+    const ex=cart.find(l=>l.key===key);if(ex)ex.q+=q;else cart.push({key,id:cur.id,desc,extra,q});
+    save();closeSheets();drawBtn(true);toast('Agregado al carrito');
+  }
+});
+
+// carrito
+function drawCart(){
+  if(!cart.length){$('#cPanel').innerHTML=`<div class="grab"></div><button class="x" data-close aria-label="Cerrar">×</button><h2>Tu carrito</h2><p class="empty">Tu carrito está vacío.</p>`;return;}
+  let f={};try{f=JSON.parse(sessionStorage.getItem('coloquial-datos')||'{}')||{};}catch(e){}
+  $('#cPanel').innerHTML=`<div class="grab"></div><button class="x" data-close aria-label="Cerrar">×</button><h2>Tu carrito</h2>
+   ${cart.map((l,i)=>{const p=P.find(x=>x.id===l.id);return `<div class="line"><span class="th">${art(p)}</span><span class="tx"><b>${esc(p.nombre)}</b>${l.desc?`<small>${esc(l.desc)}</small>`:''}</span><div class="qty"><button data-l="${i}" data-d="-1" aria-label="Menos">−</button><span>${l.q}</span><button data-l="${i}" data-d="1" aria-label="Más">+</button></div><span class="lp">${fmt(unit(l)*l.q)}</span></div>`;}).join('')}
+   <div class="sum"><span>Subtotal</span><b>${fmt(total())}</b></div>
+   <div class="sum"><span>Envío</span><span>Según tu ciudad</span></div>
+   <div class="shipnote">Enviamos a toda Colombia por transportadora. Te confirmamos por WhatsApp el valor del envío y la forma de pago antes de despachar.</div>
+   <div class="form">
+     <input id="fn" aria-label="Nombre completo" placeholder="Nombre completo" autocomplete="name" value="${esc(f.fn||'')}">
+     <div class="two"><input id="fc" aria-label="Ciudad" placeholder="Ciudad" autocomplete="address-level2" value="${esc(f.fc||'')}"><input id="ft" aria-label="Celular" placeholder="Celular" inputmode="tel" autocomplete="tel" value="${esc(f.ft||'')}"></div>
+     <input id="fd" aria-label="Dirección de entrega" placeholder="Dirección de entrega" autocomplete="street-address" value="${esc(f.fd||'')}">
+     <textarea id="fo" aria-label="Notas" placeholder="Notas (opcional)">${esc(f.fo||'')}</textarea>
+   </div>
+   <div class="err" id="err"></div>
+   <a class="wa" id="send" href="#" target="_blank" rel="noopener">${ic('chat')}Enviar pedido por WhatsApp</a>`;
+  updateLink();
+}
+function updateLink(){
+  const v=id=>($(id)?.value||'').trim();
+  try{sessionStorage.setItem('coloquial-datos',JSON.stringify({fn:v('#fn'),fc:v('#fc'),ft:v('#ft'),fd:v('#fd'),fo:v('#fo')}));}catch(e){}
+  const lines=cart.map(l=>{const p=P.find(x=>x.id===l.id);return `• ${l.q} x ${p.nombre}${l.desc?' ('+l.desc+')':''}: ${fmt(unit(l)*l.q)}`;});
+  const msg=`¡Hola Coloquial! Quiero hacer este pedido de la tienda:\n\n${lines.join('\n')}\n\nSubtotal: ${fmt(total())} (sin envío)\n\nNombre: ${v('#fn')}\nCiudad: ${v('#fc')}\nDirección: ${v('#fd')}\nCelular: ${v('#ft')}${v('#fo')?'\nNotas: '+v('#fo'):''}`;
+  const a=$('#send');if(a)a.href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+}
+$('#cPanel').addEventListener('input',updateLink);
+$('#cPanel').addEventListener('click',e=>{
+  const d=e.target.closest('[data-l]');if(d){const l=cart[+d.dataset.l];l.q+= +d.dataset.d;if(l.q<1)cart.splice(+d.dataset.l,1);save();drawBtn();drawCart();return;}
+  const s=e.target.closest('#send');if(s){const miss=['#fn','#fc','#fd','#ft'].filter(id=>!$(id).value.trim());if(miss.length){e.preventDefault();$('#err').textContent='Completa nombre, ciudad, dirección y celular para enviar el pedido.';$(miss[0]).focus();}else{$('#err').textContent='';toast('Abriendo WhatsApp…');}}
+});
+
+// hojas
+let last=null;
+function openSheet(s){last=document.activeElement;const el=$(s);el.classList.add('open');document.body.style.overflow='hidden';el.querySelector('.panel').scrollTop=0;setTimeout(()=>el.querySelector('[data-close]')?.focus(),50);}
+function closeSheets(){document.querySelectorAll('.sheet.open').forEach(s=>s.classList.remove('open'));document.body.style.overflow='';last?.focus?.();}
+document.addEventListener('click',e=>{
+  if(e.target.closest('[data-close]')||e.target.classList.contains('sheet')){closeSheets();return;}
+  const o=e.target.closest('[data-open]');if(o){openProduct(o.dataset.open);return;}
+  if(e.target.closest('#cartbtn,#openCart2')){drawCart();openSheet('#cSheet');}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheets();});
+}
+</script>
+</body>
+</html>
