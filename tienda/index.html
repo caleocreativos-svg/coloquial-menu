@@ -27,7 +27,9 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .app{max-width:520px;margin:0 auto;background:var(--bg);min-height:100dvh;box-shadow:0 0 60px #3a2a1f22;padding-bottom:110px;overflow:clip}
 
 /* portada */
-.hero{position:relative;color:#f5eee3;text-align:center;padding:calc(14px + env(safe-area-inset-top)) 22px 34px;background:radial-gradient(90% 70% at 50% 30%,#4a3628 0,#1c140f 65%);border-radius:0 0 30px 30px}
+.hero{position:relative;isolation:isolate;overflow:hidden;color:#f5eee3;text-align:center;padding:calc(14px + env(safe-area-inset-top)) 22px 34px;background:radial-gradient(90% 70% at 50% 30%,#4a3628 0,#1c140f 65%);border-radius:0 0 30px 30px}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#1c140fcc,#1c140ff2 85%),url("https://images.unsplash.com/photo-1607681034540-2c46cc71896d?w=900&q=70&auto=format") center/cover;animation:zoom 14s ease-out both}
+@keyframes zoom{from{transform:scale(1.12)}}
 .hrow{display:flex;justify-content:space-between;align-items:center}
 .round{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#f5eee31a;color:#f5eee3;text-decoration:none}
 .hero .lg{width:150px;margin:6px auto 10px;display:block;animation:fade 1s ease both}
@@ -152,15 +154,15 @@ button{cursor:pointer;border:0;background:none;padding:0}
     <p>Café de especialidad y herramientas de barismo para preparar en casa la experiencia Coloquial.</p>
     <span class="ship"><svg class="ico"><use href="#i-truck"/></svg>Envíos a toda Colombia</span>
   </header>
-  <p class="demo" id="demo" hidden><b>Catálogo de ejemplo.</b> Los productos y precios de esta vista son de muestra y se reemplazan por los reales de la tienda.</p>
+  <p class="demo" id="demo" hidden><b>Vista previa.</b> Productos, precios de referencia del mercado y fotos de muestra; se reemplazan por los definitivos de Coloquial.</p>
   <nav class="filters" id="filters" aria-label="Categorías"></nav>
   <main class="grid" id="grid"></main>
   <section class="trust">
     <div><svg class="ico"><use href="#i-truck"/></svg><b>Envío nacional</b>Por transportadora</div>
     <div><svg class="ico"><use href="#i-chat"/></svg><b>Pedido fácil</b>Confirmas por WhatsApp</div>
-    <div><svg class="ico"><use href="#i-bean"/></svg><b>Tostión fresca</b>Café de especialidad</div>
+    <div><svg class="ico"><use href="#i-bean"/></svg><b>Premiados</b>1er lugar en preparación, Catación Región</div>
   </section>
-  <p class="foot">Coloquial · Café de experiencia<br>Kr 2A n° 6-90, Mariquita, Tolima · <a href="https://wa.me/573123164982">312 316 4982</a><br>Precios en pesos colombianos. El envío se cotiza según tu ciudad.</p>
+  <p class="foot">Coloquial · Café de experiencia<br>Kr 2A n° 6-90, Mariquita, Tolima · <a href="https://wa.me/573123164982">312 316 4982</a><br>Precios en pesos colombianos. El envío se cotiza según tu ciudad.<br>Fotos de referencia: Unsplash.</p>
 </div>
 
 <button class="cartbtn hide" id="cartbtn"><span class="n" id="cn">0</span><span class="t">Ver carrito</span><b id="ct">$0</b></button>
@@ -178,21 +180,29 @@ button{cursor:pointer;border:0;background:none;padding:0}
    sin foto se dibuja una bolsa de café (arte:'bolsa', color) o un ícono (arte:'v60','prensa','molino','jarra','taza','kit'). */
 const DEMO = true;
 const WHATSAPP = '573123164982';
-const CATS = [['cafe','Café'],['metodos','Métodos'],['accesorios','Accesorios'],['regalos','Regalos']];
+const CATS = [['cafe','Café'],['metodos','Métodos'],['molinos','Molinos'],['accesorios','Accesorios'],['cursos','Cursos'],['regalos','Regalos']];
+const MOL = {nombre:'Molienda',valores:[['En grano',0],['Media (filtrados)',0],['Fina (espresso)',0]]};
 const P = [
- {id:'tolima',cat:'cafe',nombre:'Café Coloquial · Origen Tolima',desc:'Café de especialidad del Tolima, tostión media.',notas:['Panela','Cacao','Frutos rojos'],precio:32000,tag:'Favorito',arte:'bolsa',color:'#3a2a1f',
-  opciones:[{nombre:'Presentación',valores:[['250 g',0],['500 g',28000]]},{nombre:'Molienda',valores:[['En grano',0],['Media (filtrados)',0],['Fina (espresso)',0]]}]},
- {id:'exotico',cat:'cafe',nombre:'Café Exótico',desc:'Lote especial de proceso diferenciado, para tomarlo en filtrado.',notas:['Floral','Frutal','Dulce'],precio:45000,arte:'bolsa',color:'#7a3b2e',
+ {id:'blend',cat:'cafe',nombre:'Blend Coloquial de la casa',desc:'El café que servimos en barra: tostión media, dulce y balanceado, para espresso o filtrados.',notas:['Panela','Chocolate','Caramelo'],precio:28000,tag:'Favorito',foto:'https://images.unsplash.com/photo-1695245503558-5cdb37f49092?w=700&h=700&fit=crop&q=75&auto=format',
+  opciones:[{nombre:'Presentación',valores:[['250 g',0],['500 g',24000],['1 kg',68000]]},MOL]},
+ {id:'caturra',cat:'cafe',nombre:'Café especial Caturra',desc:'Café de especialidad de origen Tolima, variedad Caturra, proceso lavado.',notas:['Cacao','Naranja','Panela'],precio:32000,foto:'https://images.unsplash.com/photo-1651761483492-7d2e26dd3455?w=700&h=700&fit=crop&q=75&auto=format',
+  opciones:[{nombre:'Presentación',valores:[['250 g',0],['500 g',26000]]},MOL]},
+ {id:'geisha',cat:'cafe',nombre:'Café especial Geisha',desc:'Edición limitada de una de las variedades más apreciadas del mundo. Ideal para V60 o Chemex.',notas:['Floral','Jazmín','Durazno'],precio:68000,tag:'Edición limitada',foto:'https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=700&h=700&fit=crop&q=75&auto=format',
   opciones:[{nombre:'Presentación',valores:[['250 g',0]]},{nombre:'Molienda',valores:[['En grano',0],['Media (filtrados)',0]]}]},
- {id:'espresso',cat:'cafe',nombre:'Blend Espresso',desc:'Mezcla de la casa pensada para espresso y bebidas con leche.',notas:['Chocolate','Caramelo'],precio:30000,arte:'bolsa',color:'#a9824a',
-  opciones:[{nombre:'Presentación',valores:[['250 g',0],['500 g',26000]]},{nombre:'Molienda',valores:[['En grano',0],['Fina (espresso)',0]]}]},
- {id:'v60',cat:'metodos',nombre:'Gotero V60',desc:'Método de filtrado para tazas limpias y aromáticas.',precio:85000,arte:'v60'},
- {id:'prensa',cat:'metodos',nombre:'Prensa francesa',desc:'Taza con cuerpo, sencilla de preparar en casa.',precio:95000,arte:'prensa'},
- {id:'molino',cat:'accesorios',nombre:'Molino manual',desc:'Muele al momento y ajusta la molienda a tu método.',precio:120000,arte:'molino'},
- {id:'jarra',cat:'accesorios',nombre:'Jarra cuello de cisne',desc:'Control del chorro para filtrados.',precio:110000,arte:'jarra'},
- {id:'filtros',cat:'accesorios',nombre:'Filtros de papel V60',desc:'Paquete de filtros para gotero V60.',precio:28000,arte:'filtros'},
- {id:'taza',cat:'accesorios',nombre:'Taza Coloquial',desc:'Taza de cerámica con el logo de la casa.',precio:35000,arte:'taza'},
- {id:'kit',cat:'regalos',nombre:'Kit de inicio',desc:'Café Coloquial 250 g, gotero V60 y filtros, listo para regalar.',precio:135000,tag:'Regalo',arte:'kit'}
+ {id:'v60',cat:'metodos',nombre:'Gotero V60 de cerámica',desc:'El método con el que preparamos nuestros filtrados: tazas limpias y aromáticas. Tamaño 02, de 1 a 4 tazas.',precio:95000,foto:'https://images.unsplash.com/photo-1759259639356-7c6e74eed1ec?w=700&h=700&fit=crop&q=75&auto=format'},
+ {id:'chemex',cat:'metodos',nombre:'Chemex 6 tazas',desc:'Cafetera de vidrio para filtrados de cuerpo ligero y gran claridad. Incluye collar de madera.',precio:245000,foto:'https://images.unsplash.com/photo-1522737799611-b1119d527dc4?w=700&h=700&fit=crop&q=75&auto=format'},
+ {id:'prensa',cat:'metodos',nombre:'Prensa francesa 600 ml',desc:'Taza con cuerpo, sencilla de preparar en casa. Vidrio de borosilicato y filtro metálico.',precio:79000,foto:'https://images.unsplash.com/photo-1585206031605-0a1a0ff48640?w=700&h=700&fit=crop&q=75&auto=format'},
+ {id:'aeropress',cat:'metodos',nombre:'AeroPress',desc:'Método versátil y portátil. Con AeroPress nuestro equipo ganó primer puesto en la categoría semilleros.',precio:189000,tag:'Campeones',foto:'https://images.unsplash.com/photo-1668022149153-45e128f8aa63?w=700&h=700&fit=crop&q=75&auto=format'},
+ {id:'molino-manual',cat:'molinos',nombre:'Molino manual',desc:'Fresas cónicas y molienda ajustable, de espresso a prensa francesa. Ideal para viajar.',precio:185000,foto:'https://images.unsplash.com/photo-1581446974083-41ed1a460587?w=700&h=700&fit=crop&q=75&auto=format'},
+ {id:'molino-electrico',cat:'molinos',nombre:'Molino eléctrico de fresas',desc:'Molienda uniforme y rápida para el día a día, con 30 niveles de ajuste.',precio:289000,foto:'https://images.unsplash.com/photo-1461988279488-1dac181a78f9?w=700&h=700&fit=crop&q=75&auto=format'},
+ {id:'jarra',cat:'accesorios',nombre:'Jarra cuello de cisne',desc:'Control preciso del chorro para filtrados. 600 ml, acero inoxidable.',precio:129000,foto:'https://images.unsplash.com/photo-1650940925927-f4a30c930a4d?w=700&h=700&fit=crop&q=75&auto=format'},
+ {id:'balanza',cat:'accesorios',nombre:'Balanza con temporizador',desc:'Pesa el café y el agua y controla el tiempo de extracción en una sola pantalla.',precio:89000,foto:'https://images.unsplash.com/photo-1753091122032-ddfb454849cc?w=700&h=700&fit=crop&q=75&auto=format'},
+ {id:'filtros',cat:'accesorios',nombre:'Filtros de papel x100',desc:'Filtros de papel para gotero V60 tamaño 02.',precio:32000,foto:'https://images.unsplash.com/photo-1521677446241-d182a96ec49f?w=700&h=700&fit=crop&q=75&auto=format'},
+ {id:'termo',cat:'accesorios',nombre:'Termo Coloquial',desc:'Mantiene tu café caliente por horas. 450 ml, con tapa antiderrame.',precio:69000,foto:'https://images.unsplash.com/photo-1671115079169-6d5b9d03374b?w=700&h=700&fit=crop&q=75&auto=format'},
+ {id:'minimugs',cat:'accesorios',nombre:'MiniMugs x2',desc:'Set de dos tazas pequeñas de cerámica para espresso.',precio:38000,foto:'https://images.unsplash.com/photo-1572286258217-40142c1c6a70?w=700&h=700&fit=crop&q=75&auto=format'},
+ {id:'curso',cat:'cursos',nombre:'Curso de iniciación en barismo',desc:'Aprende con nuestro equipo: espresso, texturizado de leche, arte latte y métodos filtrados. Clases en la tienda, en Mariquita.',precio:250000,foto:'https://images.unsplash.com/photo-1579265898841-79c7890d69cf?w=700&h=700&fit=crop&q=75&auto=format',
+  opciones:[{nombre:'Modalidad',valores:[['Individual',0],['Pareja',200000]]}]},
+ {id:'kit',cat:'regalos',nombre:'Kit de regalo Coloquial',desc:'Blend Coloquial 250 g, gotero V60 y filtros de papel, en caja de regalo.',precio:149000,tag:'Regalo',foto:'https://images.unsplash.com/photo-1573068012813-e4c7558d8765?w=700&h=700&fit=crop&q=75&auto=format'}
 ];
 /* ================================================ */
 
