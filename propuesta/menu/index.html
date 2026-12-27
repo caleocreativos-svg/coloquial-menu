@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffaa00">
+<meta name="robots" content="noindex">
+<title>Coloquial · Menú</title>
+<meta name="description" content="Menú de Coloquial – Café de experiencia, Mariquita, Tolima. Cafés, bebidas, comida, postres y combinaciones recomendadas.">
+<link rel="icon" href="../../img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cálido y ordenado, una app de café de autor.
+   IDEA: la carta nueva de Coloquial (blanco y amarillo quemado) convertida en app: antojos, combinaciones y búsqueda.
+   PICTURE: foto por producto; las de simulación se cambiarán por fotos reales.
+   COLOUR and TYPE: blanco #fff, fondo #f8f6f2, amarillo quemado #ffaa00 / #d98a00, tinta #1f1b16; Montserrat + Playfair Display itálica.
+   LAYOUT: vistas Inicio, Menú, Buscar, Favoritos; categorías con pestañas; detalle con combinaciones. */
+:root{color-scheme:light;--bg:#f8f6f2;--card:#fff;--ink:#1f1b16;--ink2:#6f675d;--line:#ece6dc;--gold:#ffaa00;--gold2:#d98a00;--goldbg:linear-gradient(135deg,#ffb733,#f29400);--esp:#1f1b16;--esp2:#2c2720;--r:18px;--sh:0 6px 18px #3a2a0f12}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;background:#efe9df;color:var(--ink);font:15px/1.45 Montserrat,system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.app{position:relative;max-width:480px;min-height:100dvh;margin:0 auto;background:var(--bg);box-shadow:0 0 60px #3a2a0f22;overflow:clip}
+.view{min-height:100dvh;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+.view.enter{animation:vin .45s cubic-bezier(.2,.8,.2,1)}
+.view.back{animation:vback .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes vin{from{opacity:0;transform:translateX(28px)}}
+@keyframes vback{from{opacity:0;transform:translateX(-28px)}}
+.up{animation:up .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+
+/* cabecera inicio */
+.hero{position:relative;color:#fff;padding:calc(14px + env(safe-area-inset-top)) 18px 64px;background:radial-gradient(120% 90% at 85% 0,#ffc04d 0,#ffaa00 45%,#e58e00 100%),#ffaa00;border-radius:0 0 30px 30px;margin-bottom:4px}
+.hero:before{content:"";position:absolute;inset:0;border-radius:inherit;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' fill='%23ffffff' fill-opacity='.12'%3E%3Cellipse cx='20' cy='24' rx='7' ry='10' transform='rotate(30 20 24)'/%3E%3Cellipse cx='86' cy='70' rx='7' ry='10' transform='rotate(-25 86 70)'/%3E%3Cellipse cx='40' cy='96' rx='6' ry='9' transform='rotate(60 40 96)'/%3E%3C/svg%3E")}
+.hero>*{position:relative}
+.hbar{display:flex;justify-content:space-between;align-items:center}
+.round{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#ffffff33;color:#fff;position:relative}
+.round .dot{position:absolute;top:8px;right:9px;width:9px;height:9px;border-radius:50%;background:#fff;border:2px solid #e58e00;transform:scale(0);transition:transform .3s cubic-bezier(.3,1.8,.5,1)}
+.round .dot.on{transform:scale(1)}
+.hlogo{display:block;width:min(230px,62%);margin:-4px auto 2px;animation:fadein 1s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(-8px)}}
+.loc{display:flex;justify-content:center;align-items:center;gap:6px;font-size:14px;opacity:.9}
+.loc .ico{width:16px;height:16px;color:var(--gold)}
+.greet{text-align:center;font-size:13px;opacity:.75;margin:4px 0 0}
+.sbar{position:absolute;left:18px;right:18px;bottom:-26px;display:flex;align-items:center;gap:10px;height:52px;padding:0 18px;border-radius:999px;background:#fff;color:var(--ink2);box-shadow:0 10px 26px #2a1c1430;font-size:14px;text-align:left;z-index:2}
+.sbar .ico{color:var(--ink)}
+.sbar span{flex:1}
+.wrap{padding:0 18px}
+.h{display:flex;align-items:baseline;justify-content:space-between;margin:26px 0 12px}
+.h h2{font-size:19px;font-weight:700;margin:0}
+.h button{color:var(--gold2);font-weight:600;font-size:13px;display:inline-flex;align-items:center;gap:4px}
+.h button .ico{width:16px;height:16px}
+
+/* categorías */
+.catgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:46px}
+.cg{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:14px 6px 12px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12.5px;font-weight:600;transition:transform .2s}
+.cg:active{transform:scale(.95)}
+.cg .ci{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:#fff3dc;color:var(--gold2);transition:background .25s,color .25s}
+.cg .ci .ico{width:28px;height:28px;stroke-width:1.6}
+.cg:hover .ci{background:var(--esp);color:var(--gold)}
+
+/* recomendados */
+.hs{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -18px;padding:4px 18px 10px}
+.hs::-webkit-scrollbar{display:none}
+.rc{flex:0 0 42%;scroll-snap-align:start;background:var(--card);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden;text-align:left;display:flex;flex-direction:column}
+.rc .im{aspect-ratio:1/.85;overflow:hidden}
+.rc img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.rc:hover img{transform:scale(1.06)}
+.rc b{display:block;font-size:13.5px;line-height:1.2;padding:9px 10px 6px;min-height:42px}
+.price{display:inline-block;background:var(--goldbg);color:#fff;font-weight:700;font-size:13px;border-radius:999px;padding:4px 11px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rc .price{margin:0 10px 11px;align-self:flex-start}
+
+/* antojo */
+.moods{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:0 18px 12px}
+.moods::-webkit-scrollbar{display:none}
+.mood{flex:none;display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 15px;border-radius:999px;background:var(--card);box-shadow:var(--sh);font-size:13px;font-weight:600;transition:background .25s,color .25s}
+.mood .ico{width:17px;height:17px;color:var(--gold2)}
+.mood.on{background:var(--goldbg);color:#fff}.mood.on .ico{color:#fff}
+
+/* banner */
+.ban{position:relative;display:block;width:100%;text-align:left;margin-top:22px;border-radius:22px;overflow:hidden;background:var(--goldbg);color:#fff;min-height:150px;padding:20px 140px 20px 20px;box-shadow:0 12px 28px #2a1c1433}
+.ban img{position:absolute;right:-18px;top:50%;width:170px;height:170px;object-fit:cover;border-radius:50%;transform:translateY(-50%);box-shadow:-10px 0 30px #0008;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:translateY(-50%) rotate(360deg)}}
+.ban small{display:block;color:#fff;opacity:.9;font-weight:600;font-size:13px}
+.ban em{display:block;font-family:"Playfair Display",serif;font-size:32px;line-height:1.05;margin:2px 0 8px;color:#fff}
+.ban span{font-size:12.5px;opacity:.85;display:block}
+.ban .go{position:absolute;right:14px;bottom:14px;width:38px;height:38px;border-radius:50%;background:var(--goldbg);display:grid;place-items:center;color:#fff;z-index:1}
+
+/* visita */
+.visit{margin:26px 0 0;background:var(--card);border-radius:22px;box-shadow:var(--sh);padding:20px;text-align:center}
+.visit img{width:150px}
+.vrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.vrow a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;border-radius:14px;background:var(--bg);color:var(--ink);text-decoration:none;font-size:11.5px;font-weight:600}
+.vrow .ico{color:var(--gold2)}
+.fine{font-size:11.5px;color:var(--ink2);margin:14px 0 0}
+
+/* cabecera interna */
+.top{position:sticky;top:0;z-index:10;background:#f8f6f2f2;backdrop-filter:blur(10px);padding:calc(10px + env(safe-area-inset-top)) 12px 6px}
+.tb{display:flex;align-items:center;justify-content:space-between}
+.tb .round{background:#fff;color:var(--ink);box-shadow:var(--sh)}
+.ttl{text-align:center;padding:2px 0 8px}
+.ttl .ico{color:var(--gold2);width:26px;height:26px;stroke-width:1.6}
+.ttl h1{font-size:21px;line-height:1.15;margin:2px auto 0;max-width:300px;text-wrap:balance;font-weight:700;display:flex;align-items:center;justify-content:center;gap:12px}
+.ttl h1:before,.ttl h1:after{content:"";width:26px;height:2px;background:var(--gold);border-radius:2px}
+.tabs{position:relative;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:6px 6px 10px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;height:38px;padding:0 16px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--ink2);transition:color .3s,border-color .3s;position:relative;z-index:1}
+.tab.on{color:#fff;border-color:transparent;background:transparent}
+.pillbg{position:absolute;top:6px;height:38px;border-radius:999px;background:var(--goldbg);box-shadow:0 6px 14px #f2940055;transition:left .35s cubic-bezier(.3,1.3,.5,1),width .35s cubic-bezier(.3,1.3,.5,1);z-index:0}
+
+/* tarjetas */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:6px 18px}
+.gc{position:relative;background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:8px;display:flex;flex-direction:column;text-align:left}
+.gc .im{aspect-ratio:1;border-radius:13px;overflow:hidden}
+.gc img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.gc:hover img{transform:scale(1.06)}
+.gc b{font-size:13.5px;line-height:1.2;margin:9px 4px 4px;min-height:33px}
+.gc .meta{display:flex;justify-content:space-between;align-items:center;margin:0 4px 2px}
+.gc .p{font-weight:700;color:var(--ink);font-size:14px;font-variant-numeric:tabular-nums}
+.heart{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--ink2);flex:none}
+.heart .ico{width:20px;height:20px}
+.heart.on{color:#c8413a}.heart.on .ico{fill:currentColor}
+.heart.pop{animation:hp .45s cubic-bezier(.3,1.8,.5,1)}
+@keyframes hp{40%{transform:scale(1.35)}}
+.list{display:grid;gap:10px;padding:6px 18px}
+.lr{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:8px 8px 8px 8px;text-align:left}
+.lr .im{width:84px;height:84px;border-radius:13px;overflow:hidden;flex:none}
+.lr img{width:100%;height:100%;object-fit:cover}
+.lr .tx{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:5px;text-align:left}
+.lr b{font-size:14px;line-height:1.2}
+.lr small{font-size:12px;color:var(--ink2)}
+.lr .price{align-self:flex-start}
+.note{margin:14px 18px 0;padding:12px 14px;border-radius:14px;background:#fff6e3;border:1px solid #ffdc99;font-size:12.5px;color:var(--ink2);display:flex;gap:10px}
+.note .ico{color:var(--gold2);flex:none;width:18px;height:18px}
+
+/* menú (todas las categorías) */
+.mcats{display:grid;gap:12px;padding:6px 18px}
+.mc{position:relative;height:118px;border-radius:22px;overflow:hidden;text-align:left;color:#fff;box-shadow:var(--sh)}
+.mc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.mc:hover img{transform:scale(1.05)}
+.mc:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#1f1b16d9 15%,#1f1b1600 75%)}
+.mc span{position:absolute;left:18px;top:50%;transform:translateY(-50%);z-index:1}
+.mc b{display:block;font-size:20px}
+.mc em{font-family:"Playfair Display",serif;color:#ffc24d;font-size:14px}
+.mc .go{position:absolute;right:14px;bottom:14px;z-index:1;width:34px;height:34px;border-radius:50%;background:#fff3;display:grid;place-items:center;backdrop-filter:blur(4px)}
+
+/* buscar */
+.sf{position:relative;margin:4px 6px 10px}
+.sf input{width:100%;height:50px;border-radius:999px;border:1px solid var(--line);background:#fff;padding:0 18px 0 46px;font-size:16px;box-shadow:var(--sh)}
+.sf .ico{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--ink2)}
+.qc{display:flex;flex-wrap:wrap;gap:6px;padding:0 6px 6px}
+.qc button{height:34px;padding:0 13px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:12.5px;font-weight:600}
+.empty{text-align:center;padding:50px 30px;color:var(--ink2)}
+.empty .ico{width:44px;height:44px;color:var(--gold);stroke-width:1.4}
+.empty b{display:block;color:var(--ink);font-size:16px;margin:8px 0 4px}
+
+/* detalle */
+.det{position:fixed;inset:0;z-index:40;display:none;justify-content:center;background:#1f1b1666}
+.det.open{display:flex;animation:fade .3s}
+@keyframes fade{from{opacity:0}}
+.dp{width:min(480px,100%);height:100%;overflow:auto;background:var(--bg);animation:rise .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{transform:translateY(60px);opacity:0}}
+.dimg{position:relative;aspect-ratio:1/.92;overflow:hidden;border-radius:0 0 30px 30px}
+.dimg img{width:100%;height:100%;object-fit:cover;animation:kb 9s ease-out both}
+@keyframes kb{from{transform:scale(1.12)}}
+.dimg .tb{position:absolute;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top))}
+.dbody{padding:18px 20px 120px}
+.dh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.dh h2{margin:0;font-size:23px;line-height:1.15}
+.dh .price{font-size:17px;padding:6px 14px}
+.dcat{font-size:12.5px;color:var(--gold2);font-weight:600;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.chip{display:inline-flex;gap:6px;align-items:center;height:32px;padding:0 12px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:12.5px;font-weight:600}
+.chip .ico{width:15px;height:15px;color:var(--gold2)}
+.dual{display:flex;gap:8px;margin:0 0 14px}
+.dual div{flex:1;background:#fff;border-radius:14px;padding:10px;text-align:center;box-shadow:var(--sh)}
+.dual b{display:block;font-size:18px}
+.dual small{color:var(--ink2);font-size:12px}
+.sub{font-size:15px;font-weight:700;margin:20px 0 10px}
+.ask{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));width:min(444px,calc(100% - 36px));display:flex;align-items:center;justify-content:center;gap:10px;height:54px;border-radius:16px;background:var(--goldbg);color:#fff;font-weight:700;font-size:15px;box-shadow:0 12px 26px #b8862b66;z-index:41}
+
+/* barra inferior */
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(480px,100%);z-index:30;display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-radius:24px 24px 0 0;padding:8px 6px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px #2a1c1440}
+.nb{display:flex;flex-direction:column;align-items:center;gap:3px;color:#8a8177;font-size:11.5px;font-weight:600;padding:6px 0;position:relative;transition:color .25s}
+.nb .ico{width:23px;height:23px}
+.nb.on{color:var(--gold2)}
+.nb.on:before{content:"";position:absolute;top:-8px;width:26px;height:3px;border-radius:0 0 3px 3px;background:var(--gold)}
+.nb .cnt{position:absolute;top:2px;left:calc(50% + 6px);min-width:17px;height:17px;border-radius:9px;background:var(--gold);color:#fff;font-size:10px;font-weight:800;display:none;place-items:center;padding:0 4px}
+.nb .cnt.show{display:grid}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:var(--esp);color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:600;opacity:0;transition:.3s;z-index:50;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:360px){.catgrid{gap:8px}.cg{font-size:11.5px}.rc{flex-basis:46%}.ban{padding-right:120px}.ban img{width:140px;height:140px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* v8: descripciones, simulación, combinaciones, sorpréndeme */
+.nav{box-shadow:0 -6px 24px #3a2a0f1a}
+.lr .tx small.ds{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12.2px;line-height:1.35;color:var(--ink2)}
+.lr .im{position:relative}
+.pp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pp .price{font-size:12px;padding:3px 9px}
+.pp em{font-style:normal;font-size:11px;color:var(--ink2);font-weight:600}
+.tagn{display:inline-block;font-size:10.5px;font-weight:700;color:var(--gold2);background:#fff3dc;border-radius:999px;padding:2px 8px}
+.sim{position:absolute;left:6px;bottom:6px;font-size:9px;font-weight:700;letter-spacing:.02em;background:#1f1b16b3;color:#fff;border-radius:999px;padding:2px 6px;backdrop-filter:blur(2px)}
+.dimg .sim{left:14px;bottom:14px;font-size:11px;padding:4px 10px}
+.ddesc{font-size:14.5px;line-height:1.5;color:var(--ink);margin:12px 0 0}
+.noimg{display:grid;place-items:center;background:#fff3dc;color:var(--gold2)}
+.noimg .ico{width:30px;height:30px}
+.adds{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:6px 18px}
+.adds div{display:flex;justify-content:space-between;gap:6px;background:#fff;border-radius:14px;padding:11px 12px;box-shadow:var(--sh);font-size:13px;font-weight:600}
+.adds b{color:var(--gold2);white-space:nowrap}
+.surp{display:flex;align-items:center;gap:14px;width:100%;margin-top:18px;padding:16px;border-radius:22px;background:#fff;box-shadow:var(--sh);text-align:left;border:2px dashed #ffcf73}
+.surp .dice{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--goldbg);color:#fff;flex:none;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.surp.spin .dice{transform:rotate(360deg) scale(1.1)}
+.surp b{display:block;font-size:16px}
+.surp span{font-size:12.5px;color:var(--ink2)}
+.cmoods{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:0 18px 10px}
+.cmoods::-webkit-scrollbar{display:none}
+.cmood{flex:none;height:34px;padding:0 14px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--ink2)}
+.cmood.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.combos{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:2px 18px 14px;scroll-snap-type:x mandatory}
+.combos::-webkit-scrollbar{display:none}
+.cb{flex:0 0 82%;scroll-snap-align:start;background:#fff;border-radius:22px;box-shadow:var(--sh);overflow:hidden;text-align:left;display:flex;flex-direction:column}
+.cb .ph{position:relative;display:flex;height:128px}
+.cb .ph img{flex:1;width:50%;height:100%;object-fit:cover}
+.cb .ph .plus{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;background:var(--goldbg);color:#fff;font-weight:800;font-size:20px;display:grid;place-items:center;box-shadow:0 0 0 4px #fff}
+.cb .bd{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cb .mo{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold2)}
+.cb h3{margin:0;font-family:"Playfair Display",serif;font-size:20px;line-height:1.15}
+.cb p{margin:0;font-size:12.5px;color:var(--ink2);line-height:1.4}
+.cb ul{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:3px}
+.cb li{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;font-weight:600}
+.cb li button{text-align:left;text-decoration:underline;text-decoration-color:#ffcf73;text-underline-offset:3px}
+.cb li span{color:var(--ink2);font-weight:600;white-space:nowrap}
+.cb .tot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:8px;border-top:1px dashed var(--line);font-size:12px;color:var(--ink2)}
+.cb .gift{font-size:11.5px;color:var(--gold2);font-weight:700}
+.pairc{display:grid;gap:10px}
+.pairc .cb{flex:none}
+</style>
+
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-cup" viewBox="0 0 24 24"><path d="M4 10h13v4a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3c-.8 1 .8 2 0 3M11.5 3c-.8 1 .8 2 0 3"/></symbol>
+ <symbol id="i-ice" viewBox="0 0 24 24"><path d="M6 7h12l-1.5 14h-9z"/><path d="M13 7l2-4h3"/><path d="M6.6 12h10.8"/></symbol>
+ <symbol id="i-egg" viewBox="0 0 24 24"><path d="M4 13c-1.5-3.5 1.5-7 5-6c1.5-2.5 6.5-2 7 1.5c3 1 3 6 0 7c-1 3-6 4-8.5 2c-3 .8-5.5-2-3.5-4.5z"/><circle cx="11" cy="12.5" r="2.6"/></symbol>
+ <symbol id="i-sand" viewBox="0 0 24 24"><path d="M3 11c0-4 4-6 9-6s9 2 9 6z"/><path d="M3 14h18M3 17.5c2-1.5 4 1.5 6 0s4 1.5 6 0s4 1.5 6 0"/><path d="M4 20h16"/></symbol>
+ <symbol id="i-cake" viewBox="0 0 24 24"><path d="M3 12 19 7v5z"/><path d="M3 12v8h16v-8"/><path d="M3 16h16"/><circle cx="16" cy="4.5" r="1.5"/></symbol>
+ <symbol id="i-crois" viewBox="0 0 24 24"><path d="M2 15c1-5 5-8 10-8s9 3 10 8c-2 1-4 0-5-1c-1 2-3 2.5-5 2.5s-4-.5-5-2.5c-1 1-3 2-5 1z"/><path d="M8 9l1.5 6M16 9l-1.5 6M12 7v9"/></symbol>
+ <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+ <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></symbol>
+ <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></symbol>
+ <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/></symbol>
+ <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s-7-7-7-12a7 7 0 0 1 14 0c0 5-7 12-7 12z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+ <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></symbol>
+ <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+ <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".8"/></symbol>
+ <symbol id="i-wa" viewBox="0 0 24 24"><path d="M4 20l1.5-4.5a8.5 8.5 0 1 1 3 3z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-2-2-1-1 1c-1.5-.5-2.5-1.5-3-3l1-1-1-2z"/></symbol>
+ <symbol id="i-bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="6" ry="8.5" transform="rotate(30 12 12)"/><path d="M9 6c4 3 2 9 6 12"/></symbol>
+ <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 3v18M4 7.5l16 9M4 16.5l16-9"/></symbol>
+ <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 21c-4 0-6.5-3-6.5-6.5C5.5 10 10 8.5 10 3.5c3 2 7.5 5.5 7.5 11c0 3.5-2 6.5-5.5 6.5z"/></symbol>
+ <symbol id="i-sweet" viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/></symbol>
+ <symbol id="i-plate" viewBox="0 0 24 24"><circle cx="12" cy="13" r="6.5"/><path d="M2.5 5v4a1.5 1.5 0 0 0 1.5 1.5V20M4 5v3.5M5.5 5v4A1.5 1.5 0 0 1 4 10.5M21.5 5c-2 1-2 5-.5 6v9"/></symbol>
+ <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19C4 10 10 4 20 4c0 10-6 16-15 15z"/><path d="M5 19 15 9"/></symbol>
+ <symbol id="i-feather" viewBox="0 0 24 24"><path d="M5 19 16 8M7 17c-1-7 4-13 13-14-1 9-7 14-13 14z"/></symbol>
+ <symbol id="i-cheers" viewBox="0 0 24 24"><path d="M4 4h6l-.5 6a2.5 2.5 0 0 1-5 0zM14 4h6l-.5 6a2.5 2.5 0 0 1-5 0z"/><path d="M7 12.5V19M17 12.5V19M4.5 20h5M14.5 20h5"/></symbol>
+ <symbol id="i-bottle" viewBox="0 0 24 24"><path d="M10 2h4v4c2 1.5 3 3.5 3 6v9a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1v-9c0-2.5 1-4.5 3-6z"/><path d="M7 13h10v5H7"/></symbol>
+ <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol>
+ <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
+ <symbol id="i-waiter" viewBox="0 0 24 24"><path d="M3 18h18M5 18a7 7 0 0 1 14 0M12 8V6M10 6h4"/></symbol>
+ <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></symbol>
+</svg>
+
+<div class="app"><div id="view" class="view"></div></div>
+<nav class="nav" aria-label="Navegación">
+  <button class="nb" data-go="inicio"><svg class="ico"><use href="#i-home"/></svg>Inicio</button>
+  <button class="nb" data-go="menu"><svg class="ico"><use href="#i-menu"/></svg>Menú</button>
+  <button class="nb" data-go="buscar"><svg class="ico"><use href="#i-search"/></svg>Buscar</button>
+  <button class="nb" data-go="favoritos"><svg class="ico"><use href="#i-heart"/></svg>Favoritos<span class="cnt" id="cnt"></span></button>
+</nav>
+<div class="det" id="det" role="dialog" aria-modal="true" aria-labelledby="dName"><div class="dp" id="dp"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const IMG_BASE='../../img/',LOGO='../../img/logo-blanco.png',LOGO_DARK='../../img/logo.png',WA='573123164982',HOME='../';
+const CATS=[{"id": "cafes", "t": "Cafés", "full": "Cafés", "i": "cup", "ban": "latte", "tabs": [["Filtrados", [["Varietales", 9000, "chl", "r:filtrado-varietal", "Sabor único, residual excelente con notas a hogar", ""], ["Especiales", 12000, "chl", "r:filtrado-especial", "Una taza diferenciada donde lo sorprendente es el resultado", ""], ["Exóticos", 16000, "chl", "r:filtrado-exotico", "Déjate llevar por lo excepcional y encontrarás sabores y aromas que van a romper las expectativas", ""]], ""], ["Calientes", [["Espresso", 4500, "ch", "r:espresso", "Extracción corta, intensa y equilibrada", ""], ["Americano", 4500, "ch", "r:americano", "Espresso más agua, la suavidad de un buen café", ""], ["Macchiato", 6000, "ch", "r:macchiato", "Espresso coronado de leche cremada", ""], ["Capuchino", 8000, "ch", "r:capuchino", "Mezcla de espresso y leche cremada", ""], ["Latte", 8000, "ch", "r:latte", "Mezcla de espresso y leche, menos cremoso que el capuchino", ""], ["Café Bombón", 8000, "chd", "u:1607196707151-2db8b71294ba", "Leche condensada y espresso, coronado con leche cremada. Un postre líquido como ninguno", ""], ["Moca", 9500, "chd", "r:mocca", "Deliciosa combinación entre el café de especialidad, lo dulce del cacao y la leche cremada", ""], ["Aerocano", 10000, "cf", "u:1527156231393-7023794f363c", "Bebida refrescante con doble espresso, hielo y texturizado para darle sabor y cuerpo únicos", ""], ["Café Vienés", 10000, "chd", "u:1577805947697-89e18249d767", "Doble espresso con azúcar, coronado con nuestra chantilly especial", ""], ["Capuchino con Amaretto", 13000, "cha", "u:1512917602760-97a8fb80dca5", "Deliciosa mezcla alicorada", ""], ["Capuchino con Crema de Whisky", 13000, "cha", "u:1730190981007-b98649e31c4c", "Deliciosa mezcla alicorada cremosa", ""], ["Capuchai", 13000, "chd", "u:1730190981081-73746fd5301c", "Mezcla de espresso con té chai y leche cremada, una bebida cremosa como ninguna", ""], ["Café Campesino", 6000, "ch", "u:1608651057580-4a50b2fc2281", "Espresso, canela, panela y agua", ""], ["Carajillo", 9000, "cha", "u:1497048297103-b34f2fc1df34", "Deliciosa combinación entre café y aguardiente Tapa Roja del Tolima", ""]], ""], ["Fríos", [["Coldbrew", 9000, "cf", "u:1558122104-355edad709f6", "Extracción lenta de 18 horas, una verdadera preparación de café frío", ""], ["Affogato", 9000, "cfd", "r:affogato", "Postre que combina helado de vainilla y el delicioso espresso", ""], ["Soda + Espresso", 10000, "cf", "r:soda-expresso", "Es como una gaseosa de café, pero sin azúcar", ""], ["Coldbrew Soda", 11000, "cf", "u:1642647391072-6a2416f048e5", "Delicioso y muy refrescante, con ese toque burbujeante", ""], ["Latte Frío", 13000, "cfd", "r:latte-frio", "Doble espresso y leche cremada servidos en hielo, con un toque de caramelo", ""], ["Coldbrew Verano", 14000, "cf", "u:1730190981080-368e36459daa", "Mezcla de coldbrew, jugo de naranja recién exprimido y el toque de la soda", ""], ["Frappé de Café", 14000, "cfd", "r:frappe-de-cafe", "Refrescante combinación de doble espresso, leche y azúcar frapeados", ""], ["Affogato Coloquial", 14000, "cfda", "r:affogato", "Déjate sorprender: delicioso es apenas el comienzo", ""], ["Té Chai Frappé", 14000, "fd", "r:te-chai-frappe", "Mezcla de té negro y especias del oriente, frapeada con leche y hielo", ""], ["Milo Frappé", 14000, "fds", "r:milo-frappe", "Delicioso milo frapeado en el punto exacto", ""], ["Piña Colada", 14000, "fds", "u:1681251282201-d3b78a867e47", "Deliciosa preparación frapeada de inconfundible piña colada", ""], ["Moca Frío", 16000, "cfd", "r:mocca-frio", "Doble espresso, cacao y leche cremada servidos en hielo, delicioso y refrescante", ""], ["Cóctel de Piña Colada", 25000, "fda", "u:1676159434861-58935554bfcc", "Delicioso y refrescante cóctel", ""]], ""]]}, {"id": "bebidas", "t": "Bebidas", "full": "Bebidas", "i": "ice", "ban": "soda-italiana", "tabs": [["Limonadas y sodas", [["Limonada Natural", 8000, "fsl", "r:limonada-natural", "Mezcla equilibrada entre el dulce y el cítrico del limón Tahití, frapeada", ""], ["Limonada de Panela", 8000, "fsl", "r:limonada-con-panela", "Para los amantes de lo tradicional", ""], ["Limonada de Hierbabuena", 10000, "fsl", "u:1763379978357-482f322c93f5", "Natural y refrescante", ""], ["Limonada de Coco", 12000, "fsl", "u:1761576881090-a3253f7e53dc", "Sabores inigualables", ""], ["Soda Italiana", 14000, "fsl", "r:soda-italiana", "Frutas amarillas o rojas hechas en casa con el toque refrescante de la soda y perlas explosivas", ""], ["Soda Sabores", 14000, "fsl", "r:soda-sabores", "Deliciosa mezcla de siropes y soda con perlas explosivas", ""], ["Limonada de Café", 14000, "cf", "u:1781663904565-cfdf6a21a9d9", "Mezcla de limonada natural con coldbrew", ""], ["Limonada Cerezada", 14000, "fsl", "u:1563227812-0ea4c22e6cc8", "Con trozos de cereza", ""], ["Limonada de Sandía", 14000, "fsl", "u:1527661591475-527312dd65f5", "La elegida de la casa, con trozos de fruta", ""], ["Limonada de Vino Tinto", 18000, "fa", "u:1656936632096-59fcacae533f", "Para los más atrevidos y amantes del vino tinto", ""]], ""], ["Chocolates y tés", [["Chocolate", 7000, "hsd", "u:1517578239113-b03992dcdd25", "Preparación a base de cacao natural", ""], ["Té Chai en Agua", 8000, "h", "u:1601390395693-364c0e22031a", "Mezcla de té negro y especias del oriente", ""], ["Chocolate en Leche", 9000, "hsd", "u:1542990253-0d0f5be5f0ed", "Cacao con leche cremada", ""], ["Milo", 9000, "hsd", "u:1586195831800-24f14c992cea", "El inigualable y delicioso milo", ""], ["Té Chai en Leche", 10000, "hd", "u:1555894956-7ea912c3c887", "Con leche es más cremoso", ""]], ""], ["Aromáticas", [["De la Abuela", 7000, "hsl", "u:1758221052535-8119e3a816b7", "Menta, manzanilla, limoncillo, hierbabuena y jengibre", ""], ["Frutos Rojos", 7000, "hsl", "u:1563636680-28d36aeb83a4", "Mora, fresa, agraz, sandía y el toque de la casa", ""], ["Frutos Amarillos", 7000, "hsl", "u:1610450622827-195cb7308af8", "Piña, maracuyá, mango, uchuvas y el toque de la casa", ""]], ""], ["Aguapanelas", [["Natural orgánica", 5000, "hsl", "u:1620490448396-d03342d5f352", "", ""], ["Jengibre", 8000, "hsl", "u:1682530016867-6fcc63df0cfb", "", ""], ["Frutos amarillos", 8000, "hsl", "r:aguapanela-de-maracuya", "", ""], ["Frutos rojos", 8000, "hsl", "u:1655476036255-67e9116aab61", "", ""]], "Calientes o frías, como prefieras."], ["Jugos", [["En agua", 8000, "fsl", "r:jugo-natural-en-agua", "", ""], ["En leche", 9000, "fsl", "r:jugo-natural-en-leche", "", ""], ["En soda", 12000, "fsl", "u:1497534446932-c925b458314e", "", ""], ["Maracuyá adicional", 1000, "fsl", "r:maracuya-adicional", "", ""]], ""], ["Otras", [["Agua natural Brisa", 3500, "f", "u:1628692945318-f44a3c346afb", "", ""], ["Agua con gas Brisa", 3500, "f", "u:1705413081012-ef1c2169a380", "", ""], ["Bretaña", 4000, "f", "u:1634976245495-443328555f70", "", ""], ["Coca-Cola pet", 6000, "f", "r:cocacola-pet", "", ""], ["Tamarindo", 6000, "f", "r:tamarindo", "", ""], ["Té Hatsu", 7000, "f", "r:te-hatsu", "", ""], ["Coronita", 7000, "fa", "u:1618183479302-1e0aa382c36b", "", ""], ["3 Cordilleras", 11000, "fa", "u:1608270586620-248524c67de9", "", ""], ["Copa de vino", 15000, "a", "u:1553361371-9b22f78e8b1d", "", ""], ["Cerveza Navarra mariquiteña", 15500, "fa", "u:1571613316887-6f8d5cbf7ef7", "", ""], ["Botella de vino", 70000, "a", "u:1562601579-599dec564e06", "", ""]], ""]]}, {"id": "desayunos", "t": "Desayunos", "full": "Desayunos", "i": "egg", "ban": "desayuno-coloquial", "tabs": [["Todos", [["Huevos al gusto", 7000, "m", "r:huevos-al-gusto", "Revueltos con el toque secreto, fritos en mantequilla o pericos", ""], ["Huevos Rancheros", 10000, "m", "u:1608039829572-78524f79c4c7", "Huevos revueltos con el toque secreto, en mantequilla, con salchicha ranchera premium", ""], ["Tostada Coloquial Bacon x2", 13500, "m", "r:tostadas-coloquial-bacon", "Pan, queso crema, aguacate, semillas de ajonjolí y tocineta", ""], ["Omelette Jamón, Tomate y Pesto", 14000, "m", "r:omelette-jamon-tomate-y-pesto", "Huevos, doble jamón, doble queso, tomate, tostadas y nuestra salsa pesto de la casa", ""], ["Omelette Coloquial", 15500, "m", "r:omelette-coloquial", "Huevos, maíz tierno, doble jamón, doble queso, tomate y champiñones, acompañado de tostadas", ""], ["Omelette de Carne Desmechada", 15500, "m", "r:omelette-de-carne-desmechada", "Huevos, carne desmechada, doble queso y salsa criolla, acompañado de tostadas", ""], ["Coloquial", 16500, "m", "r:desayuno-coloquial", "Huevos al gusto, fruta, jugo de naranja y café, acompañado de tostadas o arepa", ""]], ""]]}, {"id": "comida", "t": "Comida", "full": "Sándwiches, brunch y más", "i": "sand", "ban": "sandwich-napolitano-20-cm", "tabs": [["Sándwiches", [["Napolitano", [14900, 23900], "m", "r:sandwich-napolitano-20-cm", "Doble jamón, queso, tomate, lechuga y pesto de la casa", ""], ["Pollo", [17000, 23900], "m", "r:sandwich-de-pollo-20-cm", "Pan artesanal, pollo, queso, tomate, lechuga y salsa de la casa", ""], ["Pollo y Champiñones", [19000, 27500], "m", "u:1621852004158-f3bc188ace2d", "Pan, queso, tomate, pollo, champiñones, lechuga y salsa de la casa", ""], ["Ropa Vieja", [17000, 23900], "m", "u:1659580649635-1aeda189edfe", "Pan artesanal, carne, queso, tomate, nuestra salsa criolla, lechuga y salsa de la casa", ""]], "Doble proteína y queso en el de 30 cm."], ["Brunch", [["Wrap de Atún", 22500, "m", "u:1778168199427-4e839943d20f", "Tortilla, atún, pico de gallo, lechuga, tomate y salsa de la casa", ""], ["Wrap de Carne Molida", 22500, "m", "u:1646530208887-8a791bff4701", "Tortilla, carne molida, doble queso, lechuga, tomate y salsa de la casa", ""], ["Tentación de Carne", 23000, "m", "u:1676081986290-ac79c2968c3f", "Plátano maduro, doble carne desmechada, salsa criolla y doble queso", ""], ["Tentación de Pollo", 23000, "m", "u:1700625916627-16ad4fb0553c", "Plátano maduro, doble pollo desmechado, salsa criolla y doble queso", ""], ["Nachos con Carne", 23000, "m", "u:1768252688649-13d169feadc0", "Nachos, carne molida, pico de gallo, guacamole y salsa de la casa", ""], ["Bowls", 25000, "m", "u:1767277672167-18105701959b", "Nuestra base de champiñones, maíz, tomate, aguacate, huevo duro y salsa de la casa. Elige tu proteína: carne desmechada, carne molida, atún o pollo", ""], ["Desgranado de Pollo", 26000, "m", "u:1659480150417-25f9f0d5ca2e", "Papa cabello de ángel, pollo, tocineta, maíz tierno, doble queso, lechuga y salsa de la casa", ""], ["Sopa Azteca", 28000, "m", "u:1783684525012-5a8c1ccf9ac8", "Crema de tomate, doble pollo desmechado, maíz tierno, queso, crema de leche y pico de gallo, acompañada de nachos", ""]], "Si pides tu brunch de 12 a 2 pm te obsequiamos una limonada natural o de panela."], ["Vegetariano", [["Tostada Coloquial x2", 10000, "mvl", "r:tostadas-coloquial-vegetariana", "Pan, queso crema, aguacate y semillas de ajonjolí", ""], ["Nachos con Salsa", 12000, "mv", "u:1570466199120-80bba1eabad7", "Nachos, pico de gallo, guacamole y salsa de la casa", ""], ["Crema Sunrise", 13000, "mv", "u:1476718406336-bb5a9690ee2a", "Crema de ahuyama, queso y crema de leche, acompañada de papa cabello de ángel", ""], ["Omelette de Maíz y Champiñón", 14000, "mv", "r:omelette-de-maiz-y-champinon", "Huevos, queso, maíz, champiñones y tostadas", ""], ["Crema de Tomate", 15000, "mv", "u:1547592166-23ac45744acd", "Crema de tomate, queso y crema de leche, acompañada de nachos", ""], ["Parfait", 15000, "mvl", "u:1494390248081-4e521a5940db", "Fruta, granola y yogur griego", ""], ["Bowl", 17000, "mv", "u:1542691457-cbe4df041eb2", "Champiñones, maíz, tomate, aguacate, huevo duro y salsa de la casa", "Limonada gratis 12–2 pm"], ["Wrap", 18000, "mv", "u:1626700051175-6818013e1d4f", "Tortilla, doble queso, lechuga, champiñones, tomate y salsa de la casa", ""]], ""], ["Waffles", [["Waffle de Pan de Yuca", 10000, "md", "u:1694718256387-2d398966e1ca", "Suaves por dentro, acompañados de miel", ""], ["Waffle de Pan de Yuca Dulce", 14000, "md", "u:1773533276932-4ee7ea1d6361", "Salsa de frutos rojos, salsa de caramelo y miel, combinación dulce hecha en casa", ""], ["Waffle de Pan de Yuca Salado", 16000, "mv", "u:1770306925042-05987831cb6e", "Con aguacate, ajonjolí, huevo y sal rosada del Himalaya", ""]], ""], ["Adicionales", [["Limón", 500, "x", "", "", ""], ["Hielo", 500, "x", "", "", ""], ["Tostadas", 1000, "x", "", "", ""], ["Salsa de la casa", 1000, "x", "", "", ""], ["Huevo", 1500, "x", "", "", ""], ["Queso", 1500, "x", "", "", ""], ["Jamón", 1500, "x", "", "", ""], ["Pico de gallo", 1500, "x", "", "", ""], ["Salsa criolla", 1500, "x", "", "", ""], ["Michelado", 2000, "x", "", "", ""], ["Maíz 50 g", 2500, "x", "", "", ""], ["Champiñón 30 g", 3500, "x", "", "", ""], ["Tocineta (unidad)", 3500, "x", "", "", ""], ["Pollo", 6000, "x", "", "", ""], ["Carne desmechada", 6000, "x", "", "", ""], ["Carne molida", 10000, "x", "", "", ""]], "Agrégale lo que quieras a tu plato."]]}, {"id": "postres", "t": "Postres", "full": "Postres y helados", "i": "cake", "ban": "red-velvet", "tabs": [["Postres", [["Amapola con Maracuyá", 11000, "d", "r:amapola-con-maracuya", "", ""], ["Chocolate", 11000, "d", "r:torta-de-chocolate", "", ""], ["Red Velvet", 11000, "d", "r:red-velvet", "", ""], ["Zanahoria", 11000, "d", "r:torta-de-zanahoria", "", ""], ["Cheesecake de Frutos Amarillos", 11000, "d", "u:1773632996592-e150b9ed5059", "", ""], ["Cheesecake de Frutos Rojos", 11000, "d", "u:1779282833204-076de40e621f", "", ""], ["Cheesecake de Caramelo", 11000, "d", "u:1524351199678-941a58a3df50", "", ""], ["Almojábana", 12000, "d", "r:almojabana", "", ""], ["Cheesecake Coloquial", 14000, "d", "u:1676300185983-d5f242babe34", "Con la cereza de café", "De la casa"], ["Almojábana con Adición de Helado", 15000, "d", "r:almojabana-con-adicional-de-helado", "", ""]], ""], ["Con helado", [["Bola de Helado", 5000, "fd", "r:bola-de-helado", "Helado de vainilla con salsa de caramelo o de chocolate", ""], ["Malteada de Café", 16000, "fd", "r:malteada-de-cafe", "Con espresso recién preparado", ""], ["Malteada de Vainilla", 18000, "fd", "r:malteada-de-vainilla", "Única e inconfundible", ""], ["Malteada de Vino Tinto", 22000, "fda", "r:malteada-de-vino-tinto", "Atrévete a lo diferente", ""]], ""]]}, {"id": "hojaldres", "t": "Hojaldres", "full": "Hojaldres artesanales", "i": "crois", "ban": "hojaldre-hawaiano", "tabs": [["Todos", [["Dedos de queso", 4500, "l", "r:dedos-de-queso", "", ""], ["Croissant sencillo", 5500, "l", "u:1691480162735-9b91238080f6", "", ""], ["Hojaldre de carne", 7000, "l", "r:hojaldre-de-carne", "", ""], ["Hojaldre napolitano", 7000, "l", "r:hojaldre-napolitano", "", ""], ["Hojaldre de pollo", 7000, "l", "r:hojaldre-de-pollo", "", ""], ["Hojaldre de arequipe", 7000, "ld", "r:hojaldre-de-arequipe", "", ""], ["Hojaldre hawaiano", 7000, "l", "r:hojaldre-hawaiano", "", ""], ["Croissant jamón y queso", 7000, "l", "u:1681218079567-35aef7c8e7e4", "", ""], ["Croissant de chocolate", 7000, "ld", "u:1763207291761-e27bb059d851", "", ""]], ""]]}];
+const COMBOS=[["El despertar", ["Mañana"], "Huevos, maíz y champiñones con la suavidad cremosa del capuchino: el desayuno que arranca bien el día.", [["Omelette Coloquial", 1], ["Capuchino", 1]], ""], ["Mañana tolimense", ["Mañana"], "La canela y la panela del café campesino abrazan el queso de la almojábana. Sabor a casa.", [["Café Campesino", 1], ["Almojábana", 1]], ""], ["Ligero y con energía", ["Mañana", "Vegetariano"], "Fruta, granola y yogur griego con un americano limpio que no tapa la frescura.", [["Parfait", 1], ["Americano", 1]], ""], ["Brunch completo", ["Mediodía"], "Un bowl con la proteína que elijas y, de 12 a 2 pm, la limonada va por la casa.", [["Bowls", 1], ["Limonada Natural", 1]], "La limonada es cortesía si pides de 12 a 2 pm"], ["Antojo criollo", ["Mediodía"], "El maduro dulce y la carne desmechada piden algo fresco: la hierbabuena limpia el paladar.", [["Tentación de Carne", 1], ["Limonada de Hierbabuena", 1]], ""], ["Sándwich y burbujas", ["Mediodía"], "Pollo y champiñones con el toque burbujeante del coldbrew soda: café frío sin azúcar que acompaña sin empalagar.", [["Pollo y Champiñones", 1], ["Coldbrew Soda", 1]], ""], ["Ritual del barista", ["Tarde"], "Un filtrado especial y el cheesecake con cereza de café: el mismo fruto en la taza y en el plato.", [["Especiales", 1], ["Cheesecake Coloquial", 1]], ""], ["Tarde dulce", ["Tarde"], "El red velvet es intenso y cremoso; el latte, suave y lácteo. Equilibrio perfecto.", [["Red Velvet", 1], ["Latte", 1]], ""], ["Clásico de chai", ["Tarde"], "Las especias del capuchai con el chocolate del croissant: cálido, aromático y reconfortante.", [["Capuchai", 1], ["Croissant de chocolate", 1]], ""], ["Calor del Tolima", ["Tarde"], "Coldbrew con naranja para el calor y un waffle de pan de yuca con frutos rojos y caramelo.", [["Coldbrew Verano", 1], ["Waffle de Pan de Yuca Dulce", 1]], ""], ["Noche de carajillo", ["Noche"], "El aguardiente Tapa Roja con café y el dulce del arequipe: tradición tolimense para cerrar el día.", [["Carajillo", 1], ["Hojaldre de arequipe", 1]], ""], ["Para atrevidos", ["Noche", "Para compartir"], "Malteada de vino tinto con nachos con salsa para picar: diferente, como la casa.", [["Malteada de Vino Tinto", 1], ["Nachos con Salsa", 1]], ""], ["Mesa para dos", ["Para compartir"], "Nachos con carne al centro y dos limonadas de café: cítrico y coldbrew para un plato con sabor.", [["Nachos con Carne", 1], ["Limonada de Café", 2]], ""], ["Tarde de hojaldres", ["Para compartir", "Tarde"], "Para picar entre amigos: dedos de queso, napolitano y pollo, con dos americanos.", [["Dedos de queso", 2], ["Hojaldre napolitano", 1], ["Hojaldre de pollo", 1], ["Americano", 2]], ""], ["Verde y ligero", ["Vegetariano", "Mediodía"], "Aguacate y queso crema sobre pan tostado con la frescura tropical de la limonada de coco.", [["Tostada Coloquial x2", 1], ["Limonada de Coco", 1]], ""], ["Cremita de la tarde", ["Vegetariano", "Tarde"], "La crema sunrise de ahuyama con un té chai en agua: suave, especiado y reconfortante.", [["Crema Sunrise", 1], ["Té Chai en Agua", 1]], ""]];
+{
+const $=s=>document.querySelector(s);
+const fmt=n=>'$'+n.toLocaleString('es-CO');
+const ic=(id,c='ico')=>`<svg class="${c}"><use href="#i-${id}"/></svg>`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'');
+const SRC=s=>!s?'':s.startsWith('r:')?(window.IMG&&IMG[s.slice(2)]||IMG_BASE+s.slice(2)+'.jpg'):'https://images.unsplash.com/photo-'+s.slice(2)+'?w=640&h=640&fit=crop&q=70&auto=format';
+// tags: c café, h caliente, f frío, d dulce, m para comer, a licor, s sin cafeína, l liviano, v vegetariano
+const TAG={c:['Con café','bean'],h:['Caliente','flame'],f:['Frío','snow'],d:['Dulce','sweet'],m:['Para comer','plate'],a:['Con licor','cheers'],s:['Sin cafeína','leaf'],l:['Liviano','feather'],v:['Vegetariano','leaf']};
+const ALL=[];
+CATS.forEach(c=>c.tabs.forEach(([tl,its,note],ti)=>its.forEach(([n,p,tg,img,d,nt])=>ALL.push({id:ALL.length,k:c.id+'|'+tl+'|'+n,n,p,tg,img,sim:img.startsWith('u:'),d,nt,cat:c,tab:tl,ti,note}))));
+const byN=n=>ALL.find(x=>x.n===n);
+const byK=k=>ALL.find(x=>x.k===k);
+const base=x=>Array.isArray(x.p)?x.p[0]:x.p;
+const priceTxt=x=>Array.isArray(x.p)?`20 cm ${fmt(x.p[0])} · 30 cm ${fmt(x.p[1])}`:fmt(x.p);
+const pill=x=>Array.isArray(x.p)?`<span class="price">Desde ${fmt(x.p[0])}</span>`:`<span class="price">${fmt(x.p)}</span>`;
+const tagLine=x=>x.tg.split('').filter(t=>TAG[t]).slice(0,2).map(t=>TAG[t][0]).join(' · ');
+const im=(x,lazy=1)=>x.img?`<img src="${SRC(x.img)}" alt="${esc(x.n)}"${lazy?' loading="lazy"':''}>${x.sim?'<span class="sim">Foto de referencia</span>':''}`:`<span class="noimg">${ic('plate')}</span>`;
+
+// favoritos (solo en este navegador)
+let FAV=[];try{FAV=JSON.parse(localStorage.getItem('coloquial-fav2')||'[]').filter(k=>byK(k));}catch(e){FAV=[];}
+const saveFav=()=>{try{localStorage.setItem('coloquial-fav2',JSON.stringify(FAV));}catch(e){}const c=$('#cnt');c.textContent=FAV.length;c.classList.toggle('show',FAV.length>0);};
+const isFav=x=>FAV.includes(x.k);
+const heart=x=>`<span class="heart${isFav(x)?' on':''}" role="button" tabindex="0" aria-label="${isFav(x)?'Quitar de':'Agregar a'} favoritos" data-fav="${x.id}">${ic('heart')}</span>`;
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),1800);};
+function toggleFav(id){const x=ALL[id];FAV=isFav(x)?FAV.filter(k=>k!==x.k):[...FAV,x.k];saveFav();
+  document.querySelectorAll(`[data-fav="${id}"]`).forEach(h=>{h.classList.toggle('on',isFav(x));h.classList.remove('pop');void h.offsetWidth;h.classList.add('pop');});
+  toast(isFav(x)?'Guardado en favoritos':'Quitado de favoritos');if(cur==='favoritos'&&!isFav(x))render('favoritos',0);}
+
+const hr=new Date().getHours();
+const G=hr<11?['Buenos días','energia','Mañana']:hr<15?['Buenas tardes','hambre','Mediodía']:hr<19?['Buenas tardes','dulce','Tarde']:['Buenas noches','dulce','Noche'];
+const MOODS=[['energia','Energía','bean','c'],['dulce','Antojo dulce','sweet','d'],['fresco','Algo fresco','snow','f'],['hambre','Tengo hambre','plate','m'],['calido','Calientito','flame','h'],['sincafe','Sin cafeína','leaf','s'],['veg','Vegetariano','leaf','v'],['licor','Con licor','cheers','a']];
+let mood=G[1];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;};
+const moodPicks=()=>{const t=MOODS.find(m=>m[0]===mood)[3];return shuffle(ALL.filter(x=>x.tg.includes(t)&&x.img)).slice(0,10);};
+const rc=(x,i)=>`<button class="rc up" style="animation-delay:${i*50}ms" data-id="${x.id}"><span class="im">${im(x)}</span><b>${esc(x.n)}</b>${pill(x)}</button>`;
+
+// combinaciones
+const CM=['Todas','Mañana','Mediodía','Tarde','Noche','Para compartir','Vegetariano'];
+let cmood=CM.includes(G[2])?G[2]:'Todas';
+const comboItems=c=>c[3].map(([n,q])=>({x:byN(n),q}));
+const comboTotal=c=>comboItems(c).reduce((a,{x,q})=>a+base(x)*q,0);
+const cb=(c,i)=>{const it=comboItems(c);const ph=it.filter(o=>o.x.img).slice(0,2);
+  return `<article class="cb up" style="animation-delay:${i*50}ms"><div class="ph">${ph.map(o=>`<img src="${SRC(o.x.img)}" alt="" loading="lazy">`).join('')}<span class="plus">+</span></div>
+  <div class="bd"><div class="mo">${c[1].join(' · ')}</div><h3>${esc(c[0])}</h3><p>${esc(c[2])}</p>
+  <ul>${it.map(({x,q})=>`<li><button data-id="${x.id}">${q>1?q+' × ':''}${esc(x.n)}</button><span>${c[4]&&/limonada/i.test(x.n)?'Cortesía*':fmt(base(x)*q)}</span></li>`).join('')}</ul>
+  ${c[4]?`<div class="gift">★ ${esc(c[4])}</div>`:''}
+  <div class="tot">Precio a la carta<span class="price">${fmt(comboTotal(c)-(c[4]?comboItems(c).filter(o=>/limonada/i.test(o.x.n)).reduce((a,o)=>a+base(o.x)*o.q,0):0))}</span></div></div></article>`;};
+const comboList=()=>COMBOS.filter(c=>cmood==='Todas'||c[1].includes(cmood));
+const combosFor=x=>COMBOS.filter(c=>c[3].some(([n])=>n===x.n));
+
+// vistas
+function home(){
+  const rec=['Coloquial','Capuchino','Cheesecake Coloquial','Frappé de Café','Soda Italiana','Tostada Coloquial Bacon x2','Especiales','Red Velvet'].map(byN);
+  return `<header class="hero">
+    <div class="hbar"><a class="round" href="${HOME}" aria-label="Volver al inicio: WiFi, tienda y redes">${ic('back')}</a><button class="round" data-go="favoritos" aria-label="Favoritos">${ic('heart')}<span class="dot${FAV.length?' on':''}"></span></button></div>
+    <img class="hlogo" src="${LOGO}" alt="Coloquial · Café de experiencia">
+    <div class="loc">${ic('pin')}Mariquita, Tolima</div>
+    <p class="greet">${G[0]}, bienvenido a la experiencia Coloquial</p>
+    <button class="sbar" data-go="buscar">${ic('search')}<span>¿Qué se te antoja hoy?</span></button>
+  </header>
+  <div class="wrap">
+    <div class="catgrid">${CATS.map((c,i)=>`<button class="cg up" style="animation-delay:${120+i*50}ms" data-go="${c.id}"><span class="ci">${ic(c.i)}</span>${c.t}</button>`).join('')}</div>
+    <button class="surp up" id="surp"><span class="dice">${ic('star')}</span><span><b>Sorpréndeme</b><span>¿No sabes qué pedir? Te armamos una combinación.</span></span></button>
+    <div class="h"><h2>¿Qué se te antoja?</h2></div>
+    <div class="moods" id="moods">${MOODS.map(m=>`<button class="mood${m[0]===mood?' on':''}" data-mood="${m[0]}">${ic(m[2])}${m[1]}</button>`).join('')}</div>
+    <div class="hs" id="mpicks">${moodPicks().map(rc).join('')}</div>
+    <div class="h"><h2>Combinaciones perfectas</h2></div>
+    <div class="cmoods" id="cmoods">${CM.map(m=>`<button class="cmood${m===cmood?' on':''}" data-cm="${m}">${m}</button>`).join('')}</div>
+    <div class="combos" id="combos">${comboList().map(cb).join('')}</div>
+    <div class="h"><h2>Recomendados de la casa</h2><button data-go="menu">Ver carta ${ic('arrow')}</button></div>
+    <div class="hs">${rec.map(rc).join('')}</div>
+    <button class="ban up" data-go="cafes"><img src="${SRC('r:filtrado-especial')}" alt=""><small>Vive una experiencia</small><em>artesanal</em><span>Filtrados V60, Origami y Sifón belga<br>Café de especialidad en Mariquita</span><span class="go">${ic('arrow')}</span></button>
+    <section class="visit">
+      <img src="${LOGO_DARK}" alt="Coloquial">
+      <div class="vrow">
+        <a href="https://www.google.com/maps/search/?api=1&query=Kr%202A%20%236-90%2C%20Mariquita%2C%20Tolima" target="_blank" rel="noopener">${ic('pin')}Cómo llegar</a>
+        <a href="https://instagram.com/coloquialcoffee" target="_blank" rel="noopener">${ic('ig')}Instagram</a>
+        <a href="https://wa.me/${WA}" target="_blank" rel="noopener">${ic('wa')}WhatsApp</a>
+      </div>
+      <p class="fine">Kr 2A n° 6-90, Mariquita, Tolima · @coloquialcoffee<br>El vaso de agua es gratis por tus compras: “un vaso de agua no se le niega a nadie”.<br>Precios en pesos colombianos. Las fotos marcadas como “de referencia” son ilustrativas.</p>
+    </section>
+  </div>`;
+}
+const topbar=(title,icon,back='inicio')=>`<div class="tb"><button class="round" data-back="${back}" aria-label="Volver">${ic('back')}</button><button class="round" data-go="buscar" aria-label="Buscar">${ic('search')}</button></div>
+  <div class="ttl">${icon?ic(icon):''}<h1>${title}</h1></div>`;
+const lr=(x,i)=>`<div class="lr up" style="animation-delay:${Math.min(i,8)*40}ms"><button class="im" data-id="${x.id}" aria-label="${esc(x.n)}">${im(x)}</button><button class="tx" data-id="${x.id}"><b>${esc(x.n)}${x.nt?` <span class="tagn">${esc(x.nt)}</span>`:''}</b>${x.d?`<small class="ds">${esc(x.d)}</small>`:`<small>${tagLine(x)}</small>`}<span class="pp">${Array.isArray(x.p)?`<span class="price">20 cm ${fmt(x.p[0])}</span><span class="price">30 cm ${fmt(x.p[1])}</span>`:pill(x)}</span></button>${heart(x)}</div>`;
+let tabIdx=0;
+const itemsHTML=(c,ti)=>{const items=ALL.filter(x=>x.cat===c&&x.ti===ti);const note=c.tabs[ti][2];
+  const body=items.every(x=>x.tg==='x')?`<div class="adds">${items.map(x=>`<div><span>${esc(x.n)}</span><b>${fmt(x.p)}</b></div>`).join('')}</div>`:`<div class="list">${items.map(lr).join('')}</div>`;
+  return (note?`<div class="note" style="margin:4px 18px 10px">${ic('info')}<span>${esc(note)}</span></div>`:'')+body;};
+function catView(c){
+  return `<div class="top">${topbar(c.full,c.i,'menu')}
+    ${c.tabs.length>1?`<div class="tabs" id="tabs"><span class="pillbg" id="pillbg"></span>${c.tabs.map(([t],i)=>`<button class="tab${i===tabIdx?' on':''}" data-tab="${i}">${t}</button>`).join('')}</div>`:''}</div>
+    <div id="items">${itemsHTML(c,tabIdx)}</div>`;
+}
+function menuView(){
+  return `<div class="top">${topbar('Nuestra carta','','inicio')}</div>
+   <div class="mcats">${CATS.map((c,i)=>`<button class="mc up" style="animation-delay:${i*60}ms" data-go="${c.id}"><img src="${SRC('r:'+c.ban)}" alt="" loading="lazy"><span><b>${c.full}</b><em>${ALL.filter(x=>x.cat===c).length} opciones</em></span><span class="go">${ic('arrow')}</span></button>`).join('')}</div>
+   <div class="wrap"><div class="h"><h2>Combinaciones perfectas</h2></div><div class="combos">${COMBOS.map(cb).join('')}</div></div>`;
+}
+function searchView(){
+  return `<div class="top">${topbar('Buscar','','inicio')}<div class="sf">${ic('search')}<input id="q" type="search" placeholder="Latte, cheesecake, wrap…" autocomplete="off" aria-label="Buscar en la carta"></div>
+   <div class="qc">${['Latte','Frappé','Limonada','Omelette','Sándwich','Wrap','Cheesecake','Hojaldre','Malteada','Licor'].map(w=>`<button data-q="${w}">${w}</button>`).join('')}</div></div>
+   <div id="res"></div>`;
+}
+function drawRes(v){
+  const q=norm(v.trim());const hits=q?ALL.filter(x=>x.tg!=='x'&&(norm(x.n).includes(q)||norm(x.d).includes(q)||norm(x.cat.full).includes(q)||norm(x.tab).includes(q)||x.tg.split('').some(t=>TAG[t]&&norm(TAG[t][0]).includes(q)))):[];
+  $('#res').innerHTML=!q?`<div class="empty">${ic('search')}<b>¿Qué buscas hoy?</b>Escribe un producto o un ingrediente, o toca una sugerencia.</div>`:hits.length?`<div class="list">${hits.map(lr).join('')}</div>`:`<div class="empty">${ic('cup')}<b>No lo encontramos</b>Prueba con otra palabra.</div>`;
+}
+function favView(){
+  const items=FAV.map(byK).filter(Boolean);
+  return `<div class="top">${topbar('Mis favoritos','heart','inicio')}</div>${items.length?`<div class="list">${items.map(lr).join('')}</div><p class="fine" style="text-align:center;padding:0 30px">Muéstrale esta lista a tu mesero para pedir más rápido.</p>`:`<div class="empty">${ic('heart')}<b>Aún no tienes favoritos</b>Toca el corazón de un producto para guardarlo aquí.</div>`}`;
+}
+
+// enrutador
+let cur='';
+const ORDER=['inicio','menu','buscar','favoritos'];
+function render(name,anim='enter'){
+  const c=CATS.find(k=>k.id===name);
+  const v=$('#view');
+  v.innerHTML=c?catView(c):name==='menu'?menuView():name==='buscar'?searchView():name==='favoritos'?favView():home();
+  v.className='view';if(anim){void v.offsetWidth;v.classList.add(anim);}
+  cur=name;window.scrollTo(0,0);
+  const tabFor=c?'menu':name;document.querySelectorAll('.nb').forEach(b=>b.classList.toggle('on',b.dataset.go===tabFor));
+  if(c)placePill();
+  if(name==='buscar'){const q=$('#q');q.addEventListener('input',e=>drawRes(e.target.value));drawRes('');setTimeout(()=>q.focus(),250);}
+}
+function placePill(){const p=$('#pillbg'),t=document.querySelector('.tab.on');if(!p||!t)return;p.style.left=t.offsetLeft+'px';p.style.width=t.offsetWidth+'px';const tb=$('#tabs');tb.scrollTo({left:t.offsetLeft-tb.clientWidth/2+t.offsetWidth/2,behavior:'smooth'});}
+function go(name){if(name===cur)return;tabIdx=0;try{history.replaceState(null,'',name==='inicio'?location.pathname:'#'+name);}catch(e){}render(name,ORDER.indexOf(name)>-1&&ORDER.indexOf(name)<ORDER.indexOf(cur)?'back':'enter');}
+function setTab(i){const c=CATS.find(k=>k.id===cur);tabIdx=i;document.querySelectorAll('.tab').forEach((x,j)=>x.classList.toggle('on',j===i));placePill();$('#items').innerHTML=itemsHTML(c,i);}
+
+// detalle
+const PAIR={cafes:['postres','hojaldres'],bebidas:['comida','postres'],desayunos:['cafes','bebidas'],comida:['bebidas','cafes'],postres:['cafes'],hojaldres:['cafes','bebidas']};
+function openDetail(id){
+  const x=ALL[id];
+  const own=combosFor(x);
+  const seen=new Set([x.n]);
+  const curated=own.flatMap(c=>c[3].map(([n])=>byN(n))).filter(y=>!seen.has(y.n)&&seen.add(y.n));
+  const pool=(PAIR[x.cat.id]||[]).flatMap(k=>ALL.filter(y=>y.cat.id===k&&y.tg!=='x'&&y.img&&!y.tg.includes('a')&&y.tab!=='Otras'&&y.tab!=='Adicionales'&&!seen.has(y.n)));
+  const pairs=[...curated,...shuffle(pool)].slice(0,6);
+  $('#dp').innerHTML=`<div class="dimg">${im(x,0)}<div class="tb"><button class="round" data-close aria-label="Cerrar">${ic('back')}</button>${heart(x).replace('class="heart','class="round heart')}</div></div>
+   <div class="dbody">
+     <div class="dh"><div><h2 id="dName">${esc(x.n)}</h2><div class="dcat">${esc(x.cat.full)}${x.cat.tabs.length>1?' · '+esc(x.tab):''}</div></div>${Array.isArray(x.p)?'':`<span class="price">${fmt(x.p)}</span>`}</div>
+     ${Array.isArray(x.p)?`<div class="dual" style="margin-top:14px"><div><b>${fmt(x.p[0])}</b><small>20 cm</small></div><div><b>${fmt(x.p[1])}</b><small>30 cm · doble proteína y queso</small></div></div>`:''}
+     ${x.d?`<p class="ddesc">${esc(x.d)}</p>`:''}
+     <div class="chips">${x.tg.split('').filter(t=>TAG[t]).map(t=>`<span class="chip">${ic(TAG[t][1])}${TAG[t][0]}</span>`).join('')}${x.nt?`<span class="chip">${ic('star')}${esc(x.nt)}</span>`:''}</div>
+     ${x.note&&!Array.isArray(x.p)?`<div class="note" style="margin:0">${ic('info')}<span>${esc(x.note)}</span></div>`:''}
+     ${own.length?`<p class="sub">Combinación perfecta</p><div class="pairc">${own.slice(0,2).map(cb).join('')}</div>`:''}
+     ${pairs.length?`<p class="sub">Va muy bien con</p><div class="hs">${pairs.map(rc).join('')}</div>`:''}
+     <p class="fine">${x.sim?'Foto de referencia: pronto tendremos la foto real de este producto.':'Imagen de referencia; la presentación puede variar.'}</p>
+   </div>
+   <div class="ask">${ic('waiter')}Pídelo a tu mesero</div>`;
+  const d=$('#det');if(!d.classList.contains('open')){d.classList.add('open');document.body.style.overflow='hidden';}
+  $('#dp').scrollTop=0;$('#dp').querySelector('[data-close]').focus();
+}
+const closeDetail=()=>{$('#det').classList.remove('open');document.body.style.overflow='';};
+function surprise(btn){btn.classList.remove('spin');void btn.offsetWidth;btn.classList.add('spin');
+  const c=COMBOS[Math.random()*COMBOS.length|0];const x=byN(c[3][0][0]);
+  setTimeout(()=>{openDetail(x.id);toast('Te recomendamos: '+c[0]);},450);}
+
+// eventos
+document.addEventListener('click',e=>{
+  const f=e.target.closest('[data-fav]');if(f){e.stopPropagation();toggleFav(+f.dataset.fav);return;}
+  if(e.target.closest('[data-close]')||e.target.id==='det'){closeDetail();return;}
+  const p=e.target.closest('[data-id]');if(p){openDetail(+p.dataset.id);return;}
+  const g=e.target.closest('[data-go]');if(g){closeDetail();go(g.dataset.go);return;}
+  const b=e.target.closest('[data-back]');if(b){go(b.dataset.back);return;}
+  const t=e.target.closest('[data-tab]');if(t){setTab(+t.dataset.tab);return;}
+  const m=e.target.closest('[data-mood]');if(m){mood=m.dataset.mood;document.querySelectorAll('.mood').forEach(x=>x.classList.toggle('on',x===m));$('#mpicks').innerHTML=moodPicks().map(rc).join('');$('#mpicks').scrollLeft=0;return;}
+  const cm=e.target.closest('[data-cm]');if(cm){cmood=cm.dataset.cm;document.querySelectorAll('.cmood').forEach(x=>x.classList.toggle('on',x===cm));$('#combos').innerHTML=comboList().map(cb).join('');$('#combos').scrollLeft=0;return;}
+  if(e.target.closest('#surp')){surprise(e.target.closest('#surp'));return;}
+  const q=e.target.closest('[data-q]');if(q){$('#q').value=q.dataset.q;drawRes(q.dataset.q);}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDetail();if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-fav]')){e.preventDefault();toggleFav(+e.target.dataset.fav);}});
+let sx=0;$('#view').addEventListener('touchstart',e=>{sx=e.target.closest('.tabs,.hs,.moods,.cmoods,.combos')?NaN:e.touches[0].clientX;},{passive:true});
+$('#view').addEventListener('touchend',e=>{const c=CATS.find(k=>k.id===cur);if(!c||c.tabs.length<2||isNaN(sx))return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)<70)return;const n=tabIdx+(dx<0?1:-1);if(n<0||n>=c.tabs.length)return;setTab(n);},{passive:true});
+addEventListener('resize',placePill);
+saveFav();
+const h=location.hash.slice(1);render(CATS.some(c=>c.id===h)||ORDER.includes(h)?h:'inicio','');
+}
+
+</script>
+</body>
+</html>
