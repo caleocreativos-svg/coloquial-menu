@@ -186,7 +186,7 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .ask{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));width:min(444px,calc(100% - 36px));display:flex;align-items:center;justify-content:center;gap:10px;height:54px;border-radius:16px;background:var(--goldbg);color:#fff;font-weight:700;font-size:15px;box-shadow:0 12px 26px #b8862b66;z-index:41}
 
 /* barra inferior */
-.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(480px,100%);z-index:30;display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-radius:24px 24px 0 0;padding:8px 6px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px #2a1c1440}
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(480px,100%);z-index:30;display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border-radius:24px 24px 0 0;padding:8px 6px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px #2a1c1440}
 .nb{display:flex;flex-direction:column;align-items:center;gap:3px;color:#8a8177;font-size:11.5px;font-weight:600;padding:6px 0;position:relative;transition:color .25s}
 .nb .ico{width:23px;height:23px}
 .nb.on{color:var(--gold2)}
@@ -279,7 +279,6 @@ button{cursor:pointer;border:0;background:none;padding:0}
 <div class="app"><div id="view" class="view"></div></div>
 <nav class="nav" aria-label="Navegación">
   <button class="nb" data-go="inicio"><svg class="ico"><use href="#i-home"/></svg>Inicio</button>
-  <button class="nb" data-go="menu"><svg class="ico"><use href="#i-menu"/></svg>Menú</button>
   <button class="nb" data-go="buscar"><svg class="ico"><use href="#i-search"/></svg>Buscar</button>
   <button class="nb" data-go="favoritos"><svg class="ico"><use href="#i-heart"/></svg>Favoritos<span class="cnt" id="cnt"></span></button>
 </nav>
@@ -359,7 +358,7 @@ function home(){
     <div class="h"><h2>Combinaciones perfectas</h2></div>
     <div class="cmoods" id="cmoods">${CM.map(m=>`<button class="cmood${m===cmood?' on':''}" data-cm="${m}">${m}</button>`).join('')}</div>
     <div class="combos" id="combos">${comboList().map(cb).join('')}</div>
-    <div class="h"><h2>Recomendados de la casa</h2><button data-go="menu">Ver carta ${ic('arrow')}</button></div>
+    <div class="h"><h2>Recomendados de la casa</h2></div>
     <div class="hs">${rec.map(rc).join('')}</div>
     <button class="ban up" data-go="cafes"><img src="${SRC('r:filtrado-especial')}" alt=""><small>Vive una experiencia</small><em>artesanal</em><span>Filtrados V60, Origami y Sifón belga<br>Café de especialidad en Mariquita</span><span class="go">${ic('arrow')}</span></button>
     <section class="visit">
@@ -381,7 +380,7 @@ const itemsHTML=(c,ti)=>{const items=ALL.filter(x=>x.cat===c&&x.ti===ti);const n
   const body=items.every(x=>x.tg==='x')?`<div class="adds">${items.map(x=>`<div><span>${esc(x.n)}</span><b>${fmt(x.p)}</b></div>`).join('')}</div>`:`<div class="list">${items.map(lr).join('')}</div>`;
   return (note?`<div class="note" style="margin:4px 18px 10px">${ic('info')}<span>${esc(note)}</span></div>`:'')+body;};
 function catView(c){
-  return `<div class="top">${topbar(c.full,c.i,'menu')}
+  return `<div class="top">${topbar(c.full,c.i,'inicio')}
     ${c.tabs.length>1?`<div class="tabs" id="tabs"><span class="pillbg" id="pillbg"></span>${c.tabs.map(([t],i)=>`<button class="tab${i===tabIdx?' on':''}" data-tab="${i}">${t}</button>`).join('')}</div>`:''}</div>
     <div id="items">${itemsHTML(c,tabIdx)}</div>`;
 }
@@ -406,14 +405,14 @@ function favView(){
 
 // enrutador
 let cur='';
-const ORDER=['inicio','menu','buscar','favoritos'];
+const ORDER=['inicio','buscar','favoritos'];
 function render(name,anim='enter'){
   const c=CATS.find(k=>k.id===name);
   const v=$('#view');
-  v.innerHTML=c?catView(c):name==='menu'?menuView():name==='buscar'?searchView():name==='favoritos'?favView():home();
+  v.innerHTML=c?catView(c):name==='buscar'?searchView():name==='favoritos'?favView():home();
   v.className='view';if(anim){void v.offsetWidth;v.classList.add(anim);}
   cur=name;window.scrollTo(0,0);
-  const tabFor=c?'menu':name;document.querySelectorAll('.nb').forEach(b=>b.classList.toggle('on',b.dataset.go===tabFor));
+  const tabFor=c||name==='menu'?'inicio':name;document.querySelectorAll('.nb').forEach(b=>b.classList.toggle('on',b.dataset.go===tabFor));
   if(c)placePill();
   if(name==='buscar'){const q=$('#q');q.addEventListener('input',e=>drawRes(e.target.value));drawRes('');setTimeout(()=>q.focus(),250);}
 }
