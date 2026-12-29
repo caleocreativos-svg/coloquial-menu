@@ -312,6 +312,10 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .empty .ico{width:44px;height:44px;color:var(--gold)}.empty b{color:var(--ink);font-size:17px}
 .dfl .round.heart{width:42px;height:42px;position:relative;top:auto;right:auto}
 .ctop .round{background:#fff;color:var(--ink);box-shadow:var(--sh)}
+.tabhint{margin:4px 6px 6px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold2)}
+.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px;overflow:visible;padding:0 6px 10px}
+.tab{height:auto;min-height:50px;padding:6px 10px;border-radius:16px;font-size:14.5px;font-weight:700;line-height:1.2;color:var(--ink);box-shadow:0 3px 10px #0000000f;border:1.5px solid var(--line)}
+.pillbg{border-radius:16px;top:0}
 </style>
 
 </head>
@@ -456,7 +460,7 @@ const itemsHTML=(c,ti)=>{const items=ALL.filter(x=>x.cat===c&&x.ti===ti);const n
   return (note?`<div class="note" style="margin:4px 18px 10px">${ic('info')}<span>${esc(note)}</span></div>`:'')+body;};
 function catView(c){
   return `<div class="top">${topbar(c.full,c.i,'inicio')}
-    ${c.tabs.length>1?`<div class="tabs" id="tabs"><span class="pillbg" id="pillbg"></span>${c.tabs.map(([t],i)=>`<button class="tab${i===tabIdx?' on':''}" data-tab="${i}">${t}</button>`).join('')}</div>`:''}</div>
+    ${c.tabs.length>1?`<p class="tabhint">Elige una sección</p><div class="tabs" id="tabs"><span class="pillbg" id="pillbg"></span>${c.tabs.map(([t],i)=>`<button class="tab${i===tabIdx?' on':''}" data-tab="${i}">${t}</button>`).join('')}</div>`:''}</div>
     <div id="items">${itemsHTML(c,tabIdx)}</div>`;
 }
 function menuView(){
@@ -492,7 +496,7 @@ function render(name,anim='enter'){
   if(name==='buscar'){const q=$('#q');q.addEventListener('input',e=>drawRes(e.target.value));drawRes('');setTimeout(()=>q.focus(),250);}
   hf&&setTimeout(hf);
 }
-function placePill(){const p=$('#pillbg'),t=document.querySelector('.tab.on');if(!p||!t)return;p.style.left=t.offsetLeft+'px';p.style.width=t.offsetWidth+'px';const tb=$('#tabs');tb.scrollTo({left:t.offsetLeft-tb.clientWidth/2+t.offsetWidth/2,behavior:'smooth'});}
+function placePill(){const p=$('#pillbg'),t=document.querySelector('.tab.on');if(!p||!t)return;p.style.left=t.offsetLeft+'px';p.style.top=t.offsetTop+'px';p.style.width=t.offsetWidth+'px';p.style.height=t.offsetHeight+'px';}
 let depth=0;
 const H=(st,url,replace)=>{try{history[replace?'replaceState':'pushState'](st,'',url);}catch(e){}};
 const urlFor=v=>v==='inicio'?location.pathname:'#'+v;
