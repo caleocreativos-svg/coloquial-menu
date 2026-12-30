@@ -316,6 +316,12 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px;overflow:visible;padding:0 6px 10px}
 .tab{height:auto;min-height:50px;padding:6px 10px;border-radius:16px;font-size:14.5px;font-weight:700;line-height:1.2;color:var(--ink);box-shadow:0 3px 10px #0000000f;border:1.5px solid var(--line)}
 .pillbg{border-radius:16px;top:0}
+.ctot{display:block}
+.crow{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14px;color:var(--ink2);padding:3px 0}
+.crow small{font-size:12px}
+.crow.big{color:var(--ink);font-size:16px;padding-top:8px}
+.cnote{display:flex;align-items:center;gap:8px;margin-top:10px;padding:12px 14px;border-radius:14px;background:#fff3d6;border:1.5px solid var(--gold);color:#8a5a00;font-weight:700;font-size:14px}
+.cnote .ico{width:20px;height:20px;flex:none}
 </style>
 
 </head>
@@ -558,14 +564,16 @@ function saveCart(){try{localStorage.setItem('coloquial-cart',JSON.stringify(CAR
 function addToCart(id,s,q){const x=ALL[id];const k=x.k;const it=CART.find(c=>c.k===k&&c.s===s);if(it)it.q+=q;else CART.push({k,s,q});saveCart();
   const f=$('#cfab');f.classList.remove('pop');void f.offsetWidth;f.classList.add('pop');toast(q+' × '+x.n+(Array.isArray(x.p)?(s?' (30 cm)':' (20 cm)'):'')+' en el carrito');}
 let ORDER_TYPE='mesa';
+const EMP=1000;const empN=()=>ORDER_TYPE==='mesa'?0:cartN();const grand=()=>cartT()+empN()*EMP;
 function cartHTML(){
   if(!CART.length)return `<div class="ctop"><button class="round" data-cclose aria-label="Volver">${ic('back')}</button><h2>Tu pedido</h2><span style="width:42px"></span></div><div class="empty">${ic('bag')}<b>Tu carrito está vacío</b>Abre un producto y toca “Agregar al carrito”.</div>`;
   return `<div class="ctop"><button class="round" data-cclose aria-label="Volver">${ic('back')}</button><h2>Tu pedido</h2><button class="clr" data-clear>Vaciar</button></div>
   <div class="clist">${CART.map((c,i)=>{const x=byK(c.k);return `<div class="ci">${x.img?`<img src="${SRC(x.img)}" alt="">`:'<span></span>'}<div class="cn"><b>${esc(x.n)}</b><small>${Array.isArray(x.p)?(c.s?'30 cm · ':'20 cm · '):''}${fmt(unit(c))} c/u</small><div class="qty sm"><button data-cq="${i}" data-d="-1" aria-label="Quitar uno">−</button><b>${c.q}</b><button data-cq="${i}" data-d="1" aria-label="Agregar uno">+</button></div></div><span class="price">${fmt(unit(c)*c.q)}</span></div>`;}).join('')}</div>
-  <div class="ctot"><span>Total</span><b>${fmt(cartT())}</b></div>
+  <div class="ctot"><div class="crow"><span>Subtotal</span><span>${fmt(cartT())}</span></div>${empN()?`<div class="crow"><span>Empaques ecológicos <small>(${empN()} × ${fmt(EMP)})</small></span><span>${fmt(empN()*EMP)}</span></div>`:''}<div class="crow big"><span>Total</span><b>${fmt(grand())}</b></div></div>
   <form class="cform" id="cform" novalidate>
     <p class="sub">¿Cómo lo quieres?</p>
     <div class="otype">${[['mesa','En la mesa'],['llevar','Para llevar'],['domicilio','A domicilio']].map(([v,l])=>`<button type="button" class="${ORDER_TYPE===v?'on':''}" data-ot="${v}">${l}</button>`).join('')}</div>
+    ${ORDER_TYPE==='mesa'?`<div class="cnote">${ic('waiter')}Pídelo a tu mesero</div>`:''}${ORDER_TYPE==='domicilio'?`<div class="cnote">Costo adicional de acuerdo a la zona</div>`:''}
     <label>Nombre<input id="cname" name="cname" autocomplete="name" required placeholder="Tu nombre"></label>
     ${ORDER_TYPE==='mesa'?`<label>Número de mesa<input id="cmesa" name="cmesa" inputmode="numeric" placeholder="Ej: 4"></label>`:''}
     ${ORDER_TYPE==='domicilio'?`<label>Dirección<input id="cdir" name="cdir" autocomplete="street-address" required placeholder="Barrio, calle y número"></label><label>Celular<input id="ctel" name="ctel" type="tel" autocomplete="tel" required placeholder="300 000 0000"></label>`:''}
@@ -585,7 +593,7 @@ function sendOrder(){
   if(ORDER_TYPE==='domicilio'&&(!v('cdir')||!v('ctel'))){err.textContent='Para domicilio necesitamos dirección y celular.';(v('cdir')?$('#ctel'):$('#cdir')).focus();return;}
   const lines=CART.map(c=>{const x=byK(c.k);return `• ${c.q} × ${x.n}${Array.isArray(x.p)?(c.s?' (30 cm)':' (20 cm)'):''} — ${fmt(unit(c)*c.q)}`;});
   const tipo={mesa:'En la mesa',llevar:'Para llevar',domicilio:'A domicilio'}[ORDER_TYPE];
-  const msg=['¡Hola Coloquial! Quiero hacer este pedido:','',...lines,'',`Total: ${fmt(cartT())}`,`Tipo: ${tipo}`,`Nombre: ${v('cname')}`,
+  const msg=['¡Hola Coloquial! Quiero hacer este pedido:','',...lines,'',`Subtotal: ${fmt(cartT())}`,empN()?`Empaques ecológicos (${empN()} × ${fmt(EMP)}): ${fmt(empN()*EMP)}`:'',ORDER_TYPE==='domicilio'?'Domicilio: costo adicional de acuerdo a la zona':'',`Total: ${fmt(grand())}`,`Tipo: ${tipo}`,`Nombre: ${v('cname')}`,
     ORDER_TYPE==='mesa'&&v('cmesa')?`Mesa: ${v('cmesa')}`:'',ORDER_TYPE==='domicilio'?`Dirección: ${v('cdir')}`:'',ORDER_TYPE==='domicilio'?`Celular: ${v('ctel')}`:'',v('cnotas')?`Notas: ${v('cnotas')}`:''].filter((l,i)=>l!==''||i<2||i===lines.length+2).join('\n');
   const url='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);try{if(top!==self)throw 0;location.href=url;}catch(e){window.open(url,'_blank')||(location.href=url);}
 }
